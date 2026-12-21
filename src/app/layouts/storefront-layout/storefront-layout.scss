@@ -1,0 +1,9 @@
+:host { display: block; min-height: 100vh; }
+.container { width: min(calc(100% - 40px), var(--container-width)); margin-inline: auto; }
+.site-header { background: var(--color-surface); border-bottom: 1px solid var(--color-accent); }
+.navigation { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.brand { color: var(--color-primary-dark); font: 1.65rem var(--font-heading); }
+nav { display: flex; align-items: center; gap: 24px; font-weight: 700; }
+.quote-button { padding: 12px 18px; color: var(--color-surface); background: var(--color-primary-dark); border-radius: var(--radius-button); }
+.site-footer { padding: 32px 0; color: var(--color-text-muted); background: var(--color-accent); }
+@media (max-width: 640px) { .navigation { align-items: flex-start; flex-direction: column; padding-block: 18px; } nav { flex-wrap: wrap; gap: 14px; } }

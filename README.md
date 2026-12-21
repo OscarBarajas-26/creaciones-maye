@@ -1,4 +1,4 @@
-# CreacionesMaye
+# Creaciones Maye
 
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.0.4.
 
@@ -57,4 +57,18 @@ Angular CLI does not come with an end-to-end testing framework by default. You c
 ## Additional Resources
 
 For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
-# creaciones-maye
+# Estado del proyecto
+
+Fase 0: base Angular 21 standalone con SSR, documentación persistente, SCSS, layouts mínimos y rutas iniciales. No hay Supabase, autenticación, catálogo real ni cotizaciones implementadas todavía.
+
+## Comandos
+
+```bash
+npm install
+npm start
+npm run build
+npm run lint
+npm test -- --watch=false
+```
+
+Consulta `AGENTS.md` y `docs/` antes de realizar cambios.

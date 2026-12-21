@@ -1,0 +1,4 @@
+:host { display: block; min-height: 100vh; }
+.admin-shell { min-height: 100vh; background: #f3eef8; }
+header { padding: 20px 32px; color: white; background: var(--color-primary-dark); font-weight: 700; }
+main { width: min(calc(100% - 40px), 1200px); margin: 32px auto; }
