@@ -1,18 +1,65 @@
-<section class="hero">
+<section class="hero" aria-labelledby="hero-title">
   <div class="hero-content">
-    <span>Hecho a mano, con cariño</span>
-    <h1>Tejemos tus ideas, puntada a puntada.</h1>
+    <span class="eyebrow">Hecho a mano, con cariño</span>
+    <h1 id="hero-title">Tejemos tus ideas, puntada a puntada.</h1>
     <p>Amigurumis y creaciones en crochet, personalizados y elaborados con todo el cariño de lo artesanal.</p>
     <div class="actions">
       <a class="button" routerLink="/catalogo">Explorar catálogo</a>
       <a class="text-link" routerLink="/cotizacion">Cotizar mi idea</a>
     </div>
   </div>
-  <div class="hero-art" aria-hidden="true"><span>✦</span><strong>Creaciones<br />Maye</strong></div>
+  <div class="hero-art" aria-label="Ilustración decorativa de un ovillo de lana">
+    <span class="sparkle sparkle-one" aria-hidden="true">✦</span>
+    <span class="yarn-ball" aria-hidden="true"></span>
+    <span class="needle" aria-hidden="true"></span>
+    <span class="sparkle sparkle-two" aria-hidden="true">·</span>
+  </div>
 </section>
 
-<section class="intro">
-  <p class="eyebrow">Una primera mirada</p>
-  <h2>Pequeñas historias tejidas con intención.</h2>
-  <p>Este espacio será la vitrina de creaciones únicas y pedidos personalizados.</p>
+<section class="featured section" aria-labelledby="featured-title">
+  <header class="section-heading">
+    <p class="eyebrow">Creaciones favoritas</p>
+    <h2 id="featured-title">Pequeñas historias tejidas con intención.</h2>
+    <p>Descubre piezas que nacen despacio, con materiales elegidos y una puntada para recordar.</p>
+  </header>
+  <div class="product-grid">
+    @for (product of featuredProducts; track product.slug) {
+      <app-product-card [product]="product" />
+    }
+  </div>
+</section>
+
+<section class="categories section" aria-labelledby="categories-title">
+  <div>
+    <p class="eyebrow">Hecho para ti</p>
+    <h2 id="categories-title">Un detalle puede contar mucho.</h2>
+    <p>Explora amigurumis, accesorios tejidos y creaciones pensadas para celebrar tus historias.</p>
+  </div>
+  <div class="category-list" aria-label="Categorías de Creaciones Maye">
+    <a routerLink="/catalogo" class="category-item"><span>01</span><strong>Amigurumis</strong><small>Personajes y compañeros</small></a>
+    <a routerLink="/catalogo" class="category-item"><span>02</span><strong>Para el hogar</strong><small>Texturas que abrigan</small></a>
+    <a routerLink="/cotizacion" class="category-item"><span>03</span><strong>Personalizados</strong><small>Tu idea, hecha hilo</small></a>
+  </div>
+</section>
+
+<section class="custom-order section" aria-labelledby="custom-title">
+  <div class="custom-copy">
+    <p class="eyebrow">Diseñemos algo único</p>
+    <h2 id="custom-title">¿Tienes una idea especial?</h2>
+    <p>Cuéntanos cómo imaginas tu pieza. Puedes compartir referencias, colores y todos esos pequeños detalles que la hacen tuya.</p>
+    <a class="button button-light" routerLink="/cotizacion">Cotizar mi diseño</a>
+  </div>
+  <div class="stitched-note" aria-hidden="true"><span>tu idea</span><strong>+<br />hilo</strong></div>
+</section>
+
+<section class="process section" aria-labelledby="process-title">
+  <header class="section-heading">
+    <p class="eyebrow">Así lo hacemos</p>
+    <h2 id="process-title">De tu idea a tus manos.</h2>
+  </header>
+  <ol class="process-list">
+    <li><span>01</span><h3>Nos cuentas</h3><p>Recibimos tu idea, referencias y preferencias.</p></li>
+    <li><span>02</span><h3>La aterrizamos</h3><p>Definimos materiales, tamaño y tiempos contigo.</p></li>
+    <li><span>03</span><h3>La tejemos</h3><p>Convertimos cada detalle en una creación especial.</p></li>
+  </ol>
 </section>
