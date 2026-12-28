@@ -1,4 +1,4 @@
 :host { display: block; min-height: 100vh; }
 .admin-shell { min-height: 100vh; background: #f3eef8; }
-header { padding: 20px 32px; color: white; background: var(--color-primary-dark); font-weight: 700; }
+header { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 20px 32px; color: white; background: var(--color-primary-dark); font-weight: 700; } nav { display: flex; align-items: center; gap: 16px; } button { border: 1px solid rgba(255,255,255,.7); padding: 8px 12px; color: white; background: transparent; border-radius: 8px; font: inherit; cursor: pointer; }
 main { width: min(calc(100% - 40px), 1200px); margin: 32px auto; }

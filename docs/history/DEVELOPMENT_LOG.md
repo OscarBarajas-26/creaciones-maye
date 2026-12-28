@@ -54,3 +54,12 @@
 - Pruebas: reset de Supabase local y aplicación de dos migraciones; RPC creó `CM-00373474` con un ítem; se comprobó en PostgreSQL y se eliminó el registro temporal; build, lint y pruebas unitarias aprobados.
 - Estado final: persistencia local preparada y validada; autenticación y administración pendientes.
 - Siguiente tarea: implementar login Supabase Auth, guard administrativo y layout funcional.
+
+## 2026-12-28 — Fase 2: autenticación y administración inicial
+
+- Objetivo: proteger la administración y exponer las primeras vistas operativas.
+- Tareas: se agregó `AuthService`, guard asíncrono, login Supabase Auth, logout, navegación administrativa, consulta de productos y consulta de cotizaciones para usuarios autorizados.
+- Pruebas: build SSR aprobado con 8 rutas prerenderizadas; lint aprobado; prueba unitaria aprobada.
+- Limitaciones: no se creó usuario administrativo ficticio; falta probar el login con un usuario real del Supabase local y completar operaciones de escritura.
+- Estado final: autenticación y shell administrativo inicial preparados para commit.
+- Siguiente tarea: CRUD de productos/categorías, estados de cotización, multimedia y pruebas E2E.

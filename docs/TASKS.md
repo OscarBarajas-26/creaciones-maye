@@ -19,7 +19,11 @@
 - [x] Preparar migración inicial, configuración Supabase CLI y cliente Supabase.
 - [x] Ejecutar migración y validar RLS en Supabase local.
 - [x] Conectar persistencia Supabase al catálogo y cotizaciones mediante RPC segura.
-- [ ] Implementar autenticación y administración por fases.
+- [x] Implementar autenticación Supabase, guard y layout administrativo inicial.
+- [x] Crear vistas administrativas iniciales de productos y cotizaciones.
+- [ ] Probar login local con usuario real.
+- [ ] Completar CRUD de productos, categorías y estados de cotización.
+- [ ] Implementar CMS, apariencia y biblioteca multimedia.
 
 ## Fase 1 — verificación
 

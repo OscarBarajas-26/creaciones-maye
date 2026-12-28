@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { adminGuard } from './core/guards/admin.guard';
 
 export const routes: Routes = [
   {
@@ -15,9 +16,13 @@ export const routes: Routes = [
   {
     path: 'admin',
     loadComponent: () => import('./layouts/admin-layout/admin-layout').then((m) => m.AdminLayout),
+    canActivate: [adminGuard],
     children: [
-      { path: '', loadComponent: () => import('./features/admin/dashboard/dashboard').then((m) => m.Dashboard) }
+      { path: '', loadComponent: () => import('./features/admin/dashboard/dashboard').then((m) => m.Dashboard) },
+      { path: 'productos', loadComponent: () => import('./features/admin/products/products').then((m) => m.Products) },
+      { path: 'cotizaciones', loadComponent: () => import('./features/admin/quotes-admin/quotes-admin').then((m) => m.QuotesAdmin) }
     ]
   },
+  { path: 'admin/login', loadComponent: () => import('./features/admin/login/login').then((m) => m.Login) },
   { path: '**', redirectTo: '' }
 ];
