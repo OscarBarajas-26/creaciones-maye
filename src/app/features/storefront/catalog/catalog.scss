@@ -1,0 +1,5 @@
+:host { display: block; }
+.catalog-page { width: min(calc(100% - 40px), var(--container-width)); margin: auto; padding-block: 72px 110px; }
+.catalog-heading { max-width: 700px; margin-bottom: 36px; }.eyebrow { color: var(--color-primary-dark); font-size: .8rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }.catalog-heading h1 { margin: 12px 0; font: clamp(2.5rem, 5vw, 4.2rem)/1.05 var(--font-heading); }.catalog-heading p { line-height: 1.7; }
+.search-field { display: grid; gap: 8px; max-width: 480px; margin-bottom: 52px; color: var(--color-primary-dark); font-weight: 800; }.search-field input { padding: 15px 18px; border: 1px solid var(--color-secondary); border-radius: var(--radius-button); color: var(--color-text); background: var(--color-surface); font: inherit; }.product-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }.empty-state { padding: 32px; background: var(--color-accent); }
+@media (max-width: 760px) { .product-grid { grid-template-columns: 1fr; gap: 48px; } }

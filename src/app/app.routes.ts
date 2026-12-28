@@ -6,10 +6,10 @@ export const routes: Routes = [
     loadComponent: () => import('./layouts/storefront-layout/storefront-layout').then((m) => m.StorefrontLayout),
     children: [
       { path: '', loadComponent: () => import('./features/storefront/home/home').then((m) => m.Home) },
-      { path: 'catalogo', loadComponent: () => import('./features/storefront/home/home').then((m) => m.Home) },
+      { path: 'catalogo', loadComponent: () => import('./features/storefront/catalog/catalog').then((m) => m.Catalog) },
       { path: 'nosotros', loadComponent: () => import('./features/storefront/home/home').then((m) => m.Home) },
-      { path: 'cotizacion', loadComponent: () => import('./features/storefront/home/home').then((m) => m.Home) },
-      { path: 'producto/:slug', loadComponent: () => import('./features/storefront/home/home').then((m) => m.Home) }
+      { path: 'cotizacion', loadComponent: () => import('./features/storefront/quotes/quotes').then((m) => m.Quotes) },
+      { path: 'producto/:slug', loadComponent: () => import('./features/storefront/product-detail/product-detail').then((m) => m.ProductDetail) }
     ]
   },
   {

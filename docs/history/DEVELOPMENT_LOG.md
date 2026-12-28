@@ -21,3 +21,28 @@
 - Bloqueos: la verificación HTTP con `curl` desde otra sesión recibió `connection refused` por el aislamiento del entorno; el proceso de Angular permanece activo e informa el endpoint local.
 - Estado: Fase 1 inicial completada; pendiente revisión visual.
 - Siguiente tarea: validar visualmente y luego iniciar Fase 2 con configuración segura de Supabase.
+
+## 2026-12-21 — Configuración del host ngrok
+
+- Objetivo: permitir acceso al servidor Angular mediante el túnel ngrok del propietario.
+- Tareas: se autorizó `tavern-bright-stopping.ngrok-free.dev`, además de `localhost` y `127.0.0.1`, en `angular.json`; se reinició `ng serve` con `--host 0.0.0.0`.
+- Pruebas: Angular recompiló correctamente y reportó `http://localhost:4200/` activo.
+- Estado: el servidor está ejecutándose con el host remoto permitido.
+
+## 2026-12-24 — Fase 2: base local y catálogo
+
+- Objetivo: iniciar la base de datos local y conectar las primeras funcionalidades reales del storefront.
+- Tareas: instalación de `@supabase/supabase-js`, Supabase CLI y Playwright; inicialización de `supabase/config.jsonc`; creación de servicios locales para catálogo y cotización; implementación de catálogo con búsqueda, detalle y formulario validado; creación de `.env.example` y migración inicial con RLS.
+- Pruebas: `npm run lint` aprobado. El build no completó por falta de espacio; la descarga de Supabase Docker devolvió errores de I/O en el almacenamiento de Docker.
+- Bloqueos: el disco quedó con menos de 400 MB libres y Docker no puede completar sus capas. No se ejecutó limpieza automática.
+- Estado final: cambios de Fase 2 preparados, persistencia remota y pruebas Docker pendientes.
+- Siguiente tarea: liberar almacenamiento, repetir build, levantar Supabase local y ejecutar migraciones/RLS.
+
+## 2026-12-28 — Fase 2: validación local
+
+- Objetivo: validar la base de datos y dejar operativos los primeros flujos del storefront.
+- Tareas: se recuperó espacio de Docker; se levantó Supabase local; se aplicó la migración inicial; se verificaron tablas, políticas RLS y REST público; se completó el catálogo, detalle y formulario local de cotización.
+- Pruebas: build SSR aprobado; lint aprobado; prueba unitaria aprobada; 20 tablas y 32 políticas RLS verificadas; productos publicados accesibles públicamente; cotizaciones públicas rechazadas por RLS.
+- Bloqueos: persistencia desde Angular, endpoint seguro de creación de cotizaciones, autenticación y administración aún pendientes.
+- Estado final: primera entrega de Fase 2 validada y lista para commit.
+- Siguiente tarea: integrar servicios Angular con Supabase y construir autenticación administrativa.

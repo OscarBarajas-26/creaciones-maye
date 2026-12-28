@@ -6,3 +6,4 @@
 - Incorporación de SSR, documentación persistente, tokens visuales y rutas base.
 - Incorporación de Angular ESLint compatible con Angular 21.
 - Primera landing page de Creaciones Maye con datos locales tipados y componentes visuales reutilizables.
+- Migración inicial PostgreSQL/RLS validada con Supabase local y catálogo/cotización locales.

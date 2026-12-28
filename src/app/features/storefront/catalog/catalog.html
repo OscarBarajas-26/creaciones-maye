@@ -1,0 +1,18 @@
+<section class="catalog-page" aria-labelledby="catalog-title">
+  <div class="catalog-heading">
+    <p class="eyebrow">Creaciones Maye</p>
+    <h1 id="catalog-title">Un rincón para encontrar tu próximo detalle.</h1>
+    <p>Explora nuestras piezas y cuéntanos cuál quieres llevar a tu historia.</p>
+  </div>
+  <label class="search-field">
+    <span>Buscar en el catálogo</span>
+    <input type="search" [value]="query()" (input)="updateQuery($event)" placeholder="Ej. amigurumi" />
+  </label>
+  @if (products().length) {
+    <div class="product-grid">
+      @for (product of products(); track product.slug) { <app-product-card [product]="product" /> }
+    </div>
+  } @else {
+    <p class="empty-state">No encontramos creaciones con esa búsqueda.</p>
+  }
+</section>
