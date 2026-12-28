@@ -161,3 +161,13 @@
 - Errores o bloqueos: la primera ejecución paralela presentó un fallo intermitente en el flujo del catálogo; el caso aislado pasó y Playwright quedó configurado con un worker. No se ejecutó una prueba visual en tres viewport ni una sesión administrativa real.
 - Estado final: rutas públicas principales cubiertas por E2E.
 - Siguiente tarea recomendada: validar Storage y completar SEO dinámico con datos publicados.
+
+## 2026-12-28 — Fase 2: SEO base
+
+- Objetivo: mejorar indexación y metadatos públicos sin inventar un dominio de producción.
+- Tareas realizadas: se agregó `SeoService` SSR-safe para título, descripción, Open Graph, robots y canonical relativo; se configuraron metadatos iniciales en `index.html`; se agregaron títulos para inicio, catálogo, contenido y detalle de producto; se añadió `robots.txt` con exclusión de administración y cotizaciones.
+- Decisiones: no se creó sitemap con URLs ficticias; se generará cuando exista el dominio definitivo del despliegue.
+- Pruebas ejecutadas: build SSR aprobado con 15 rutas prerenderizadas; lint aprobado; prueba unitaria aprobada; 4 pruebas E2E aprobadas.
+- Errores o bloqueos: canonical absoluto y sitemap requieren el dominio final; no se ejecutó validación visual en tres viewport.
+- Estado final: SEO base implementado y validado.
+- Siguiente tarea recomendada: estabilizar Supabase Storage y completar configuración del dominio/Cloudflare.

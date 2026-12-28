@@ -6,6 +6,8 @@ Fase 0, Fase 1 y las entregas verificables de Fase 2 se validaron el 2026-12-28.
 
 La edición de productos, el CMS inicial y el consumo público de páginas publicadas también fueron validados con build SSR, lint, 1 prueba unitaria y 4 pruebas E2E aprobadas. El CMS añadió una ruta administrativa diferida y el build prerenderizó 15 rutas.
 
+La etapa SEO fue validada dentro del mismo build SSR, lint, prueba unitaria y 4 E2E. `robots.txt` excluye `/admin` y `/cotizacion`; el sitemap queda pendiente hasta definir el dominio público definitivo, para no publicar URLs ficticias.
+
 Durante la primera ejecución paralela de las 4 E2E, el flujo del catálogo falló de forma intermitente al cargar el producto; aislado pasó. La configuración de Playwright usa un worker para mantener el servidor SSR de desarrollo y los datos locales deterministas.
 
 ## 2026-12-28 — Páginas públicas informativas

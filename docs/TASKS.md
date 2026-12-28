@@ -33,6 +33,7 @@
 - [x] Crear constructor CMS inicial con bloques tipados y activación/desactivación.
 - [x] Consumir páginas y bloques publicados en rutas públicas con fallback local.
 - [x] Cubrir páginas informativas y 404 con pruebas E2E.
+- [x] Añadir títulos, descripciones, Open Graph, canonical relativo y robots para el storefront.
 - [ ] Aplicar y validar políticas de Storage en Supabase local.
 - [ ] Probar login local con usuario administrativo real.
 - [x] Completar edición de productos.
@@ -44,6 +45,7 @@
 - [x] Build SSR, lint y prueba unitaria aprobados después de la implementación.
 - [x] Servidor de desarrollo iniciado en `http://localhost:4200/` con host explícito `0.0.0.0`.
 - [ ] Validación visual en navegador a 390×844, 768×1024 y 1440×900.
+- [ ] Generar sitemap con el dominio definitivo del despliegue.
 
 ## Bloqueadas
 

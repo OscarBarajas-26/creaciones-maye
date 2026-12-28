@@ -1,6 +1,7 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { CatalogService } from '../../../core/services/catalog.service';
 import { ProductCard } from '../../../shared/components/product-card/product-card';
+import { SeoService } from '../../../core/services/seo.service';
 
 @Component({
   selector: 'app-catalog',
@@ -17,6 +18,7 @@ export class Catalog {
   });
 
   constructor() {
+    inject(SeoService).update('Catálogo', 'Explora amigurumis y creaciones en crochet hechas a mano por Creaciones Maye.', '/catalogo');
     void this.catalog.loadPublishedProducts();
   }
 

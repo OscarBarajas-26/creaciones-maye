@@ -8,4 +8,4 @@ Todavía no existe conexión con el proyecto remoto, CMS, biblioteca multimedia 
 
 Verificación de esta sesión: `npm run build` aprobado con 15 rutas prerenderizadas; `npm run lint` aprobado; `npm test -- --watch=false` aprobado; `npm run e2e` aprobó 4 pruebas. La validación de la migración Storage y persistencia de identidad quedan pendientes por stack Docker detenido.
 
-Siguiente tarea recomendada: levantar Supabase local, aplicar/verificar Storage, probar subida real y ampliar SEO/metadatos dinámicos.
+Siguiente tarea recomendada: levantar Supabase local, aplicar/verificar Storage, probar subida real y generar sitemap con el dominio definitivo.
