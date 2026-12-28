@@ -13,3 +13,4 @@
 - Seed local reproducible y pruebas E2E iniciales con Playwright.
 - Gestión inicial de categorías y archivado de productos en administración.
 - Biblioteca multimedia preparada con validación de archivos y políticas Storage pendientes de validación local.
+- Configuración administrativa inicial de identidad y apariencia guardada como borrador.

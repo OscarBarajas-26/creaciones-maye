@@ -26,10 +26,11 @@
 - [x] Configurar Playwright y validar navegación pública/redirección administrativa.
 - [x] Implementar creación de categorías y archivado de productos.
 - [x] Implementar interfaz de biblioteca multimedia y subida preparada.
+- [x] Implementar configuración administrativa de identidad y colores como borrador.
 - [ ] Aplicar y validar políticas de Storage en Supabase local.
 - [ ] Probar login local con usuario administrativo real.
 - [ ] Completar edición de productos.
-- [ ] Completar CMS, apariencia y biblioteca multimedia validada.
+- [ ] Completar CMS publicado, apariencia validada y biblioteca multimedia real.
 - [ ] Implementar CMS, apariencia y biblioteca multimedia.
 
 ## Fase 1 — verificación

@@ -99,3 +99,12 @@
 - Bloqueos: Supabase local dejó de responder durante el reset y no permitió validar la migración Storage ni una subida real.
 - Estado final: interfaz preparada, SQL pendiente de validación local; no se declara la etapa completa.
 - Siguiente tarea: estabilizar Docker/Supabase, aplicar políticas Storage y probar upload/lectura privada.
+
+## 2026-12-28 — Fase 2: identidad y apariencia administrativa
+
+- Objetivo: permitir configurar la identidad comercial y colores sin editar código.
+- Tareas: se agregó vista de configuración con datos comerciales y paleta validada por hex; se guardan cambios como borrador; se agregó ruta administrativa diferida.
+- Pruebas: build SSR aprobado con 11 rutas prerenderizadas; lint aprobado; prueba unitaria aprobada; 2 E2E aprobadas.
+- Limitaciones: persistencia real no probada mientras Supabase local permanece detenido; publicación de CMS y preview pendientes.
+- Estado final: configuración administrativa preparada para commit.
+- Siguiente tarea: estabilizar Storage, probar login real y completar CMS/publicación.
