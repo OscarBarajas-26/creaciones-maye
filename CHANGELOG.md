@@ -9,3 +9,4 @@
 - Migración inicial PostgreSQL/RLS validada con Supabase local y catálogo/cotización locales.
 - Persistencia del catálogo y cotizaciones mediante Supabase runtime y RPC segura validada localmente.
 - Autenticación Supabase, guard administrativo y vistas iniciales de productos/cotizaciones.
+- Autorización por rol y primeras operaciones administrativas de productos y cotizaciones.

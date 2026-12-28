@@ -21,8 +21,10 @@
 - [x] Conectar persistencia Supabase al catálogo y cotizaciones mediante RPC segura.
 - [x] Implementar autenticación Supabase, guard y layout administrativo inicial.
 - [x] Crear vistas administrativas iniciales de productos y cotizaciones.
+- [x] Implementar autorización administrativa por rol `owner`/`admin`.
+- [x] Implementar creación de productos y actualización de estados de cotización.
 - [ ] Probar login local con usuario real.
-- [ ] Completar CRUD de productos, categorías y estados de cotización.
+- [ ] Completar CRUD de categorías y edición/archivo de productos.
 - [ ] Implementar CMS, apariencia y biblioteca multimedia.
 
 ## Fase 1 — verificación

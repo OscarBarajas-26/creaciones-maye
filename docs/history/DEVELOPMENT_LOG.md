@@ -63,3 +63,12 @@
 - Limitaciones: no se creó usuario administrativo ficticio; falta probar el login con un usuario real del Supabase local y completar operaciones de escritura.
 - Estado final: autenticación y shell administrativo inicial preparados para commit.
 - Siguiente tarea: CRUD de productos/categorías, estados de cotización, multimedia y pruebas E2E.
+
+## 2026-12-28 — Fase 2: autorización y operaciones administrativas
+
+- Objetivo: asegurar el panel por rol y agregar las primeras operaciones de escritura.
+- Tareas: se restringió el guard a perfiles `owner`/`admin`; se agregó formulario para crear productos; se agregó actualización de estado de cotizaciones; se mantuvo RLS como barrera de datos.
+- Pruebas: build SSR aprobado con 8 rutas prerenderizadas; lint aprobado; prueba unitaria aprobada.
+- Limitaciones: falta probar sesión con usuario administrativo local real y completar edición, archivo, categorías y multimedia.
+- Estado final: operaciones administrativas iniciales listas para commit.
+- Siguiente tarea: crear usuario de prueba local, probar login E2E y terminar gestión de catálogo/cotizaciones.
