@@ -31,6 +31,7 @@
 - [x] Implementar página 404 personalizada y navegación pública hacia contacto.
 - [x] Completar edición administrativa de productos sin cambiar slugs publicados.
 - [x] Crear constructor CMS inicial con bloques tipados y activación/desactivación.
+- [x] Consumir páginas y bloques publicados en rutas públicas con fallback local.
 - [ ] Aplicar y validar políticas de Storage en Supabase local.
 - [ ] Probar login local con usuario administrativo real.
 - [x] Completar edición de productos.

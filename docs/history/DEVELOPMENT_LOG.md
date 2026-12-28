@@ -141,3 +141,14 @@
 - Errores o bloqueos: el storefront todavía usa su contenido local para la portada; falta conectar lectura de páginas publicadas y validar escritura con sesión administrativa real.
 - Estado final: constructor CMS inicial listo para commit.
 - Siguiente tarea recomendada: consumir secciones publicadas desde el storefront y reintentar Supabase Storage cuando Docker esté estable.
+
+## 2026-12-28 — Fase 2: consumo público del CMS
+
+- Objetivo: conectar el storefront con páginas CMS publicadas manteniendo funcionamiento local sin Supabase.
+- Tareas realizadas: se creó `PageService`; las rutas públicas informativas consultan páginas publicadas y sus bloques activos; se mantuvo el contenido local como fallback cuando no hay configuración, datos o respuesta válida.
+- Archivos modificados: `src/app/core/services/page.service.ts`, `src/app/features/storefront/content/`, `src/app/app.routes.ts`, documentación de estado y pruebas.
+- Decisiones: solo se renderizan texto y enlaces procedentes de bloques tipados; no se interpreta HTML ni código recibido desde la base de datos.
+- Pruebas ejecutadas: build SSR aprobado con 15 rutas prerenderizadas; lint aprobado; prueba unitaria aprobada; 2 pruebas E2E aprobadas.
+- Errores o bloqueos: no se pudo probar una página publicada real contra Supabase porque el stack local sigue detenido; el fallback fue comprobado por compilación y E2E.
+- Estado final: lectura pública del CMS preparada para integración real.
+- Siguiente tarea recomendada: validar Storage, metadatos SEO dinámicos y prueba de persistencia con usuario administrativo local.

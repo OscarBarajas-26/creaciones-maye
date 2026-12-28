@@ -17,3 +17,4 @@
 - Páginas públicas de nosotros, contacto, preguntas frecuentes, políticas y página 404 personalizada.
 - Edición administrativa de los campos principales de productos, preservando sus slugs públicos.
 - Constructor CMS inicial con páginas y bloques tipados, sin HTML/CSS/JavaScript arbitrario.
+- Lectura pública de páginas CMS publicadas con fallback local SSR-safe.
