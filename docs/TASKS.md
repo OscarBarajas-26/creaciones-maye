@@ -18,7 +18,7 @@
 - [x] Implementar Fase 1: landing page artesanal y componentes visuales con datos locales.
 - [x] Preparar migración inicial, configuración Supabase CLI y cliente Supabase.
 - [x] Ejecutar migración y validar RLS en Supabase local.
-- [ ] Conectar persistencia Supabase al catálogo y cotizaciones.
+- [x] Conectar persistencia Supabase al catálogo y cotizaciones mediante RPC segura.
 - [ ] Implementar autenticación y administración por fases.
 
 ## Fase 1 — verificación

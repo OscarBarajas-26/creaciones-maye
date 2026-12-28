@@ -46,3 +46,11 @@
 - Bloqueos: persistencia desde Angular, endpoint seguro de creación de cotizaciones, autenticación y administración aún pendientes.
 - Estado final: primera entrega de Fase 2 validada y lista para commit.
 - Siguiente tarea: integrar servicios Angular con Supabase y construir autenticación administrativa.
+
+## 2026-12-28 — Fase 2: persistencia de cotizaciones
+
+- Objetivo: conectar el storefront con Supabase y proteger la creación pública de cotizaciones.
+- Tareas: se agregó RPC `create_quote_request` con validación y `SECURITY DEFINER`; se creó configuración runtime SSR-safe; se conectaron servicios de catálogo y cotización; se agregaron estados de envío, confirmación y error en el formulario.
+- Pruebas: reset de Supabase local y aplicación de dos migraciones; RPC creó `CM-00373474` con un ítem; se comprobó en PostgreSQL y se eliminó el registro temporal; build, lint y pruebas unitarias aprobados.
+- Estado final: persistencia local preparada y validada; autenticación y administración pendientes.
+- Siguiente tarea: implementar login Supabase Auth, guard administrativo y layout funcional.
