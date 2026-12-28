@@ -25,8 +25,11 @@
 - [x] Implementar creación de productos y actualización de estados de cotización.
 - [x] Configurar Playwright y validar navegación pública/redirección administrativa.
 - [x] Implementar creación de categorías y archivado de productos.
+- [x] Implementar interfaz de biblioteca multimedia y subida preparada.
+- [ ] Aplicar y validar políticas de Storage en Supabase local.
 - [ ] Probar login local con usuario administrativo real.
 - [ ] Completar edición de productos.
+- [ ] Completar CMS, apariencia y biblioteca multimedia validada.
 - [ ] Implementar CMS, apariencia y biblioteca multimedia.
 
 ## Fase 1 — verificación

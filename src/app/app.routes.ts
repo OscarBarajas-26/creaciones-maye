@@ -21,6 +21,7 @@ export const routes: Routes = [
       { path: '', loadComponent: () => import('./features/admin/dashboard/dashboard').then((m) => m.Dashboard) },
       { path: 'productos', loadComponent: () => import('./features/admin/products/products').then((m) => m.Products) },
       { path: 'categorias', loadComponent: () => import('./features/admin/categories/categories').then((m) => m.Categories) },
+      { path: 'multimedia', loadComponent: () => import('./features/admin/media/media').then((m) => m.Media) },
       { path: 'cotizaciones', loadComponent: () => import('./features/admin/quotes-admin/quotes-admin').then((m) => m.QuotesAdmin) }
     ]
   },

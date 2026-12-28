@@ -90,3 +90,12 @@
 - Limitaciones: edición de productos, multimedia, CMS y login E2E con usuario real pendientes.
 - Estado final: operaciones iniciales de organización del catálogo listas para commit.
 - Siguiente tarea: crear usuario administrativo local y completar edición/multimedia.
+
+## 2026-12-28 — Fase 2: biblioteca multimedia
+
+- Objetivo: preparar la gestión de imágenes y buckets separados.
+- Tareas: se creó la migración de buckets/políticas Storage; se implementó vista administrativa de subida con validación de tipo, tamaño y texto alternativo; se agregó la ruta administrativa diferida.
+- Pruebas: build SSR con 10 rutas aprobado; lint aprobado; unitarias aprobadas; 2 E2E existentes aprobadas.
+- Bloqueos: Supabase local dejó de responder durante el reset y no permitió validar la migración Storage ni una subida real.
+- Estado final: interfaz preparada, SQL pendiente de validación local; no se declara la etapa completa.
+- Siguiente tarea: estabilizar Docker/Supabase, aplicar políticas Storage y probar upload/lectura privada.
