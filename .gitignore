@@ -33,12 +33,14 @@ yarn-error.log
 .sass-cache/
 /connect.lock
 /coverage
+/test-results/
 /libpeerconnection.log
 testem.log
 /typings
 .env
 .env.*
 !.env.example
+/public/runtime-config.local.js
 __screenshots__/
 
 # System files

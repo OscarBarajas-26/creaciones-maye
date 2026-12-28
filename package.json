@@ -8,6 +8,7 @@
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "lint": "ng lint",
+    "e2e": "playwright test",
     "serve:ssr:creaciones-maye": "node dist/creaciones-maye/server/server.mjs"
   },
   "prettier": {

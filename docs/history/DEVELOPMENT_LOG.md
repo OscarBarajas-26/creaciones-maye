@@ -72,3 +72,12 @@
 - Limitaciones: falta probar sesión con usuario administrativo local real y completar edición, archivo, categorías y multimedia.
 - Estado final: operaciones administrativas iniciales listas para commit.
 - Siguiente tarea: crear usuario de prueba local, probar login E2E y terminar gestión de catálogo/cotizaciones.
+
+## 2026-12-28 — Fase 2: E2E y datos locales
+
+- Objetivo: validar flujos críticos en navegador y hacer reproducible el catálogo local.
+- Tareas: se agregó seed local explícito; se configuró Playwright/Chromium; se autorizó `allowedHosts` en el target `serve`; se agregaron pruebas E2E de catálogo/cotización y redirección administrativa.
+- Pruebas: 2 E2E aprobadas; build SSR, lint y prueba unitaria aprobados.
+- Limitaciones: el login con usuario administrativo real todavía no está automatizado; el seed sólo representa datos de desarrollo local.
+- Estado final: etapa E2E inicial lista para commit.
+- Siguiente tarea: completar CRUD de categorías, edición/archivo, multimedia y CMS.

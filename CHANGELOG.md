@@ -10,3 +10,4 @@
 - Persistencia del catálogo y cotizaciones mediante Supabase runtime y RPC segura validada localmente.
 - Autenticación Supabase, guard administrativo y vistas iniciales de productos/cotizaciones.
 - Autorización por rol y primeras operaciones administrativas de productos y cotizaciones.
+- Seed local reproducible y pruebas E2E iniciales con Playwright.
