@@ -81,3 +81,12 @@
 - Limitaciones: el login con usuario administrativo real todavía no está automatizado; el seed sólo representa datos de desarrollo local.
 - Estado final: etapa E2E inicial lista para commit.
 - Siguiente tarea: completar CRUD de categorías, edición/archivo, multimedia y CMS.
+
+## 2026-12-28 — Fase 2: categorías y archivado
+
+- Objetivo: ampliar las operaciones de catálogo protegidas.
+- Tareas: se agregó vista y creación de categorías; se agregó archivado de productos; se actualizó navegación administrativa.
+- Pruebas: build SSR aprobado con 9 rutas prerenderizadas; lint aprobado; prueba unitaria aprobada; 2 pruebas E2E aprobadas.
+- Limitaciones: edición de productos, multimedia, CMS y login E2E con usuario real pendientes.
+- Estado final: operaciones iniciales de organización del catálogo listas para commit.
+- Siguiente tarea: crear usuario administrativo local y completar edición/multimedia.

@@ -24,8 +24,9 @@
 - [x] Implementar autorización administrativa por rol `owner`/`admin`.
 - [x] Implementar creación de productos y actualización de estados de cotización.
 - [x] Configurar Playwright y validar navegación pública/redirección administrativa.
+- [x] Implementar creación de categorías y archivado de productos.
 - [ ] Probar login local con usuario administrativo real.
-- [ ] Completar CRUD de categorías y edición/archivo de productos.
+- [ ] Completar edición de productos.
 - [ ] Implementar CMS, apariencia y biblioteca multimedia.
 
 ## Fase 1 — verificación

@@ -37,4 +37,12 @@ export class Products {
     else { this.successMessage = 'Producto creado.'; this.form.reset({ name: '', slug: '', description: '', status: 'draft', availability: 'on_request', indicative_price: null, estimated_days: null }); await this.load(); }
     this.saving = false;
   }
+
+  async archiveProduct(product: AdminProduct): Promise<void> {
+    const client = this.supabase.client;
+    if (!client) return;
+    const result = await client.from('products').update({ status: 'archived' }).eq('slug', product.slug);
+    if (result.error) this.errorMessage = result.error.message;
+    else await this.load();
+  }
 }

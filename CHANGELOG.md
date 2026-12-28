@@ -11,3 +11,4 @@
 - Autenticación Supabase, guard administrativo y vistas iniciales de productos/cotizaciones.
 - Autorización por rol y primeras operaciones administrativas de productos y cotizaciones.
 - Seed local reproducible y pruebas E2E iniciales con Playwright.
+- Gestión inicial de categorías y archivado de productos en administración.
