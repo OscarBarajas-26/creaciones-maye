@@ -1,0 +1,12 @@
+<section class="admin-page">
+  <div class="heading"><p class="eyebrow">Contenido</p><h1>Constructor de páginas</h1><p>Combina bloques permitidos y publica contenido sin insertar código.</p></div>
+  <div class="workspace">
+    <aside class="page-list"><button type="button" (click)="newPage()">Nueva página</button><h2>Páginas</h2>@if (loading) { <p>Cargando…</p> } @for (page of pages(); track page.id) { <button type="button" class="page-item" (click)="selectPage(page)"><strong>{{ page.title }}</strong><span>{{ page.slug }} · {{ page.status }}</span></button> }</aside>
+    <div class="editor-column">
+      <form class="editor" [formGroup]="pageForm" (ngSubmit)="savePage()"><h2>Datos de página</h2><label>Slug<input formControlName="slug" placeholder="mi-pagina" /></label><label>Título<input formControlName="title" /></label><label>Estado<select formControlName="status"><option value="draft">Borrador</option><option value="published">Publicado</option><option value="archived">Archivada</option></select></label><button type="submit" [disabled]="saving">{{ saving ? 'Guardando…' : 'Guardar página' }}</button></form>
+      <form class="editor" [formGroup]="sectionForm" (ngSubmit)="addSection()"><h2>Agregar bloque</h2><label>Tipo<select formControlName="section_type"><option value="hero">Portada</option><option value="text">Texto</option><option value="quote_cta">Llamada a cotizar</option></select></label><label>Título<input formControlName="heading" /></label><label>Descripción<textarea formControlName="description" rows="3"></textarea></label><label>Texto del botón<input formControlName="button_label" /></label><label>Enlace del botón<input formControlName="button_href" /></label><button type="submit">Agregar bloque</button></form>
+      <div class="sections"><h2>Bloques de la página</h2>@if (!sections().length) { <p class="empty">Todavía no hay bloques.</p> } @for (section of sections(); track section.id) { <article class="section-row"><div><strong>{{ section.section_type }}</strong><p>{{ section.content.heading }}</p></div><button type="button" (click)="toggleSection(section)">{{ section.is_enabled ? 'Desactivar' : 'Activar' }}</button></article> }</div>
+    </div>
+  </div>
+  @if (successMessage) { <p class="success">{{ successMessage }}</p> } @if (errorMessage) { <p class="error">{{ errorMessage }}</p> }
+</section>

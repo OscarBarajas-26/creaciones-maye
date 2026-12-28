@@ -130,3 +130,14 @@
 - Errores o bloqueos: la persistencia real requiere un usuario administrativo y Supabase local disponible; no se simuló una sesión para declarar esa integración.
 - Estado final: edición administrativa básica lista para commit.
 - Siguiente tarea recomendada: implementar bloques CMS publicados y luego validar persistencia administrativa con Supabase local.
+
+## 2026-12-28 — Fase 2: constructor CMS inicial
+
+- Objetivo: permitir administrar páginas con bloques controlados sin inyección de código.
+- Tareas realizadas: se agregó la ruta administrativa diferida de páginas; se implementó creación/edición de páginas, estados de borrador/publicada/archivada, bloques `hero`, `text` y `quote_cta`, activación/desactivación y navegación administrativa.
+- Archivos modificados: `src/app/features/admin/page-builder/`, `src/app/app.routes.ts`, `src/app/layouts/admin-layout/admin-layout.html`, documentación de estado y pruebas.
+- Decisiones: el contenido de los bloques se guarda en JSONB con una forma tipada desde Angular; no se permite HTML, CSS ni JavaScript arbitrario.
+- Pruebas ejecutadas: build SSR aprobado con 15 rutas prerenderizadas; lint aprobado; prueba unitaria aprobada; 2 pruebas E2E aprobadas.
+- Errores o bloqueos: el storefront todavía usa su contenido local para la portada; falta conectar lectura de páginas publicadas y validar escritura con sesión administrativa real.
+- Estado final: constructor CMS inicial listo para commit.
+- Siguiente tarea recomendada: consumir secciones publicadas desde el storefront y reintentar Supabase Storage cuando Docker esté estable.
