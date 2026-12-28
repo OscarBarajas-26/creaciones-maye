@@ -29,9 +29,10 @@
 - [x] Implementar configuración administrativa de identidad y colores como borrador.
 - [x] Implementar páginas públicas de nosotros, contacto, preguntas frecuentes y políticas.
 - [x] Implementar página 404 personalizada y navegación pública hacia contacto.
+- [x] Completar edición administrativa de productos sin cambiar slugs publicados.
 - [ ] Aplicar y validar políticas de Storage en Supabase local.
 - [ ] Probar login local con usuario administrativo real.
-- [ ] Completar edición de productos.
+- [x] Completar edición de productos.
 - [ ] Completar CMS publicado, apariencia validada y biblioteca multimedia real.
 - [ ] Implementar CMS, apariencia y biblioteca multimedia.
 

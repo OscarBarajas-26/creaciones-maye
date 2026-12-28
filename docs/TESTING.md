@@ -4,6 +4,8 @@ Las pruebas unitarias usan Vitest mediante `@angular/build:unit-test`. ESLint ve
 
 Fase 0, Fase 1 y las entregas verificables de Fase 2 se validaron el 2026-12-28. La interfaz multimedia, identidad y páginas públicas pasan build SSR con 14 rutas, lint, unitarias y las 2 E2E existentes. La migración de Storage no fue aplicada/verificada porque el stack local dejó de responder después del reset; no se declara completa.
 
+La edición de productos también fue validada con build SSR, lint, 1 prueba unitaria y 2 pruebas E2E aprobadas.
+
 ## 2026-12-28 — Páginas públicas informativas
 
 - `npm run build`: aprobado; SSR generó 14 rutas prerenderizadas.

@@ -1,1 +1,20 @@
-<section class="admin-page"><div class="heading"><p class="eyebrow">Catálogo</p><h1>Productos</h1><p>Administra las creaciones publicadas y sus opciones.</p></div><form class="editor" [formGroup]="form" (ngSubmit)="createProduct()"><h2>Nuevo producto</h2><label>Nombre<input formControlName="name" /></label><label>Slug<input formControlName="slug" /></label><label>Descripción<textarea formControlName="description" rows="3"></textarea></label><label>Estado<select formControlName="status"><option value="draft">Borrador</option><option value="published">Publicado</option><option value="archived">Archivado</option></select></label><label>Disponibilidad<select formControlName="availability"><option value="on_request">Bajo pedido</option><option value="available">Disponible</option><option value="unavailable">No disponible</option></select></label><button type="submit" [disabled]="saving">{{ saving ? 'Guardando…' : 'Crear producto' }}</button></form>@if (successMessage) { <p class="success">{{ successMessage }}</p> } @if (loading) { <p>Cargando productos…</p> } @else if (errorMessage) { <p class="error">{{ errorMessage }}</p> } @else if (products().length) { <div class="table"><div class="row header"><span>Producto</span><span>Estado</span><span>Disponibilidad</span><span>Acciones</span></div>@for (product of products(); track product.slug) { <div class="row"><strong>{{ product.name }}</strong><span>{{ product.status }}</span><span>{{ product.availability }}</span><button type="button" (click)="archiveProduct(product)" [disabled]="product.status === 'archived'">Archivar</button></div> }</div> } @else { <p class="empty">No hay productos registrados.</p> }</section>
+<section class="admin-page">
+  <div class="heading"><p class="eyebrow">Catálogo</p><h1>Productos</h1><p>Administra las creaciones publicadas y sus opciones.</p></div>
+  <form class="editor" [formGroup]="form" (ngSubmit)="saveProduct()">
+    <h2>{{ editingSlug ? 'Editar producto' : 'Nuevo producto' }}</h2>
+    <label>Nombre<input formControlName="name" /></label>
+    <label>Slug<input formControlName="slug" [readonly]="!!editingSlug" /></label>
+    <label>Descripción<textarea formControlName="description" rows="3"></textarea></label>
+    <label>Estado<select formControlName="status"><option value="draft">Borrador</option><option value="published">Publicado</option><option value="archived">Archivado</option></select></label>
+    <label>Disponibilidad<select formControlName="availability"><option value="on_request">Bajo pedido</option><option value="available">Disponible</option><option value="unavailable">No disponible</option></select></label>
+    <label>Precio orientativo<input type="number" min="0" step="0.01" formControlName="indicative_price" /></label>
+    <label>Días estimados<input type="number" min="1" formControlName="estimated_days" /></label>
+    <div class="form-actions"><button type="submit" [disabled]="saving">{{ saving ? 'Guardando…' : (editingSlug ? 'Guardar cambios' : 'Crear producto') }}</button>@if (editingSlug) { <button type="button" class="secondary" (click)="cancelEdit()">Cancelar</button> }</div>
+  </form>
+  @if (successMessage) { <p class="success">{{ successMessage }}</p> }
+  @if (loading) { <p>Cargando productos…</p> } @else if (errorMessage) { <p class="error">{{ errorMessage }}</p> } @else if (products().length) {
+    <div class="table"><div class="row header"><span>Producto</span><span>Estado</span><span>Disponibilidad</span><span>Acciones</span></div>
+      @for (product of products(); track product.slug) { <div class="row"><strong>{{ product.name }}</strong><span>{{ product.status }}</span><span>{{ product.availability }}</span><div><button type="button" (click)="editProduct(product)">Editar</button><button type="button" (click)="archiveProduct(product)" [disabled]="product.status === 'archived'">Archivar</button></div></div> }
+    </div>
+  } @else { <p class="empty">No hay productos registrados.</p> }
+</section>

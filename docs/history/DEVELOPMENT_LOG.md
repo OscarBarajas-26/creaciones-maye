@@ -119,3 +119,14 @@
 - Errores o bloqueos: Storage y persistencia administrativa real siguen pendientes porque Supabase local no está disponible.
 - Estado final: páginas públicas informativas y 404 listas para commit.
 - Siguiente tarea recomendada: agregar cobertura E2E de estas rutas y luego reintentar la validación de Storage cuando Docker esté estable.
+
+## 2026-12-28 — Fase 2: edición de productos
+
+- Objetivo: completar la edición de los campos operativos principales del catálogo administrativo.
+- Tareas realizadas: se amplió la consulta administrativa de productos; se agregó edición de nombre, descripción, estado, disponibilidad, precio orientativo y días estimados; se protegió el slug durante la edición para conservar las URLs públicas; se agregó cancelar edición y acciones separadas de editar/archivar.
+- Archivos modificados: `src/app/features/admin/products/products.ts`, `products.html`, `products.scss`, documentación de estado y pruebas.
+- Decisiones: la edición usa el mismo formulario tipado y las políticas RLS existentes; no se agregan servicios ni dependencias nuevas.
+- Pruebas ejecutadas: build SSR aprobado con 14 rutas prerenderizadas; lint aprobado; prueba unitaria aprobada; 2 pruebas E2E aprobadas.
+- Errores o bloqueos: la persistencia real requiere un usuario administrativo y Supabase local disponible; no se simuló una sesión para declarar esa integración.
+- Estado final: edición administrativa básica lista para commit.
+- Siguiente tarea recomendada: implementar bloques CMS publicados y luego validar persistencia administrativa con Supabase local.
