@@ -152,3 +152,12 @@
 - Errores o bloqueos: no se pudo probar una página publicada real contra Supabase porque el stack local sigue detenido; el fallback fue comprobado por compilación y E2E.
 - Estado final: lectura pública del CMS preparada para integración real.
 - Siguiente tarea recomendada: validar Storage, metadatos SEO dinámicos y prueba de persistencia con usuario administrativo local.
+
+## 2026-12-28 — Fase 2: cobertura E2E pública
+
+- Objetivo: verificar en navegador las rutas informativas y la experiencia de URL inexistente.
+- Tareas realizadas: se agregó `tests/e2e/public-pages.spec.ts` para nosotros/contacto y la página 404; se actualizaron los resultados de pruebas y el estado persistente.
+- Pruebas ejecutadas: `npm run e2e` aprobó 4 pruebas con un worker; build SSR con 15 rutas, lint y prueba unitaria también aprobados.
+- Errores o bloqueos: la primera ejecución paralela presentó un fallo intermitente en el flujo del catálogo; el caso aislado pasó y Playwright quedó configurado con un worker. No se ejecutó una prueba visual en tres viewport ni una sesión administrativa real.
+- Estado final: rutas públicas principales cubiertas por E2E.
+- Siguiente tarea recomendada: validar Storage y completar SEO dinámico con datos publicados.
