@@ -108,3 +108,14 @@
 - Limitaciones: persistencia real no probada mientras Supabase local permanece detenido; publicación de CMS y preview pendientes.
 - Estado final: configuración administrativa preparada para commit.
 - Siguiente tarea: estabilizar Storage, probar login real y completar CMS/publicación.
+
+## 2026-12-28 — Fase 2: páginas públicas informativas
+
+- Objetivo: completar las rutas públicas básicas de contenido y una experiencia clara para URLs inexistentes.
+- Tareas realizadas: se agregaron las páginas de nosotros, contacto, preguntas frecuentes y políticas mediante un componente reutilizable basado en datos de ruta; se agregó una página 404 personalizada; se enlazó Contacto desde la navegación pública.
+- Archivos modificados: `src/app/app.routes.ts`, `src/app/layouts/storefront-layout/storefront-layout.html`, `src/app/features/storefront/content/`, `src/app/features/storefront/not-found/`, documentación de estado y pruebas.
+- Decisiones: el contenido es local y tipado en esta etapa; no se inventan datos dinámicos ni se incorpora todavía el CMS.
+- Pruebas ejecutadas: build SSR aprobado con 14 rutas prerenderizadas; lint aprobado; prueba unitaria aprobada; 2 pruebas E2E aprobadas.
+- Errores o bloqueos: Storage y persistencia administrativa real siguen pendientes porque Supabase local no está disponible.
+- Estado final: páginas públicas informativas y 404 listas para commit.
+- Siguiente tarea recomendada: agregar cobertura E2E de estas rutas y luego reintentar la validación de Storage cuando Docker esté estable.

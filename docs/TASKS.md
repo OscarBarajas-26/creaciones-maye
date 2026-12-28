@@ -27,6 +27,8 @@
 - [x] Implementar creación de categorías y archivado de productos.
 - [x] Implementar interfaz de biblioteca multimedia y subida preparada.
 - [x] Implementar configuración administrativa de identidad y colores como borrador.
+- [x] Implementar páginas públicas de nosotros, contacto, preguntas frecuentes y políticas.
+- [x] Implementar página 404 personalizada y navegación pública hacia contacto.
 - [ ] Aplicar y validar políticas de Storage en Supabase local.
 - [ ] Probar login local con usuario administrativo real.
 - [ ] Completar edición de productos.

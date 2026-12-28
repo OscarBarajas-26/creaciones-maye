@@ -8,7 +8,10 @@ export const routes: Routes = [
     children: [
       { path: '', loadComponent: () => import('./features/storefront/home/home').then((m) => m.Home) },
       { path: 'catalogo', loadComponent: () => import('./features/storefront/catalog/catalog').then((m) => m.Catalog) },
-      { path: 'nosotros', loadComponent: () => import('./features/storefront/home/home').then((m) => m.Home) },
+      { path: 'nosotros', loadComponent: () => import('./features/storefront/content/content-page').then((m) => m.ContentPage), data: { eyebrow: 'Nuestra historia', title: 'Hecho con calma, cuidado y cariño.', paragraphs: ['Creaciones Maye nace del gusto por transformar hilo, color y paciencia en piezas que acompañan momentos especiales.', 'Cada creación se trabaja a mano y puede adaptarse a tu idea, porque lo artesanal también puede ser profundamente personal.'] } },
+      { path: 'contacto', loadComponent: () => import('./features/storefront/content/content-page').then((m) => m.ContentPage), data: { eyebrow: 'Hablemos', title: 'Tu idea empieza con una conversación.', paragraphs: ['Cuéntanos qué tienes en mente, qué colores te gustan y para cuándo necesitas tu creación.', 'La cotización se revisa de manera personalizada. No necesitas crear una cuenta ni realizar un pago en línea.'] } },
+      { path: 'preguntas-frecuentes', loadComponent: () => import('./features/storefront/content/content-page').then((m) => m.ContentPage), data: { eyebrow: 'Preguntas frecuentes', title: 'Lo que solemos conversar antes de empezar.', paragraphs: ['¿Puedo pedir un diseño que no aparece en el catálogo? Sí. Envíanos una referencia y los detalles de tu idea.', '¿El precio es fijo? Algunas piezas tienen un precio orientativo; los personalizados se cotizan según tamaño, materiales y complejidad.', '¿Cómo solicito una cotización? Agrega productos a tu selección o cuéntanos directamente tu idea en el formulario.'] } },
+      { path: 'politicas', loadComponent: () => import('./features/storefront/content/content-page').then((m) => m.ContentPage), data: { eyebrow: 'Información', title: 'Trabajamos con claridad.', paragraphs: ['Usamos los datos enviados en una solicitud únicamente para responder y gestionar la cotización solicitada.', 'Las fotografías de referencia se tratarán como archivos privados y no se publicarán sin autorización.'] } },
       { path: 'cotizacion', loadComponent: () => import('./features/storefront/quotes/quotes').then((m) => m.Quotes) },
       { path: 'producto/:slug', loadComponent: () => import('./features/storefront/product-detail/product-detail').then((m) => m.ProductDetail) }
     ]
@@ -27,5 +30,5 @@ export const routes: Routes = [
     ]
   },
   { path: 'admin/login', loadComponent: () => import('./features/admin/login/login').then((m) => m.Login) },
-  { path: '**', redirectTo: '' }
+  { path: '**', loadComponent: () => import('./features/storefront/not-found/not-found').then((m) => m.NotFound) }
 ];
