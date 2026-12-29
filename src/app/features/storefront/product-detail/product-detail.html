@@ -1,4 +1,8 @@
-@if (product; as product) {
+@if (loading()) {
+  <section class="not-found" aria-live="polite"><p>Cargando la creación…</p></section>
+} @else if (errorMessage()) {
+  <section class="not-found" role="alert"><h1>No pudimos abrir esta creación.</h1><p>{{ errorMessage() }}</p><a routerLink="/catalogo">Volver al catálogo</a></section>
+} @else if (product(); as product) {
   <section class="detail" aria-labelledby="product-title">
     <div class="detail-art" [style.--product-accent]="product.accent" aria-hidden="true"><span>{{ product.decoration }}</span></div>
     <div class="detail-copy">

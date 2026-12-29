@@ -1,0 +1,93 @@
+<section class="dashboard" aria-labelledby="dashboard-title">
+  <div class="welcome">
+    <div class="welcome-copy">
+      <p class="eyebrow"><span></span> Tu espacio de trabajo</p>
+      <h1 id="dashboard-title">Un taller que crece,<br /><em>puntada a puntada.</em></h1>
+      <p class="welcome-text">Aquí tienes a la mano lo que pasa en Creaciones Maye.</p>
+      <a class="welcome-action" routerLink="/admin/productos">
+        Organizar mis productos <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+    <div class="yarn-art" aria-hidden="true">
+      <svg viewBox="0 0 250 220" fill="none">
+        <path class="thread" d="M28 171c40-2 48-33 77-28 27 5 29 40 57 34 23-5 25-30 54-29" />
+        <path class="ball" d="M81 72c8-30 42-44 70-30 32 16 39 58 17 84-19 24-58 29-81 6-15-15-16-40-6-60Z" />
+        <path class="stitch" d="M91 54c20 19 42 42 68 73M80 80c29 9 60 19 89 31M78 105c29-4 58-6 86-4M93 133c20-13 39-28 58-46M116 41c-8 29-14 60-18 91M145 40c-7 32-11 64-13 98" />
+        <path class="needle" d="m173 44 43 43m-43-43 10-8 41 41-8 10" />
+        <circle class="eyelet" cx="214" cy="40" r="4" />
+        <path class="spark" d="M45 61v14m-7-7h14m148 100v12m-6-6h12" />
+      </svg>
+      <span class="art-caption">Hecho con cariño</span>
+    </div>
+    <span class="seam" aria-hidden="true"></span>
+  </div>
+
+    @if (errorMessage()) {
+    <p class="notice" role="alert">{{ errorMessage() }}</p>
+  }
+
+  <section class="overview" aria-label="Resumen del emprendimiento">
+    <div class="section-title">
+      <div><p class="eyebrow">Una mirada rápida</p><h2>Así va tu espacio</h2></div>
+      @if (loading()) { <span class="loading-label">Actualizando…</span> }
+    </div>
+
+    <div class="metrics">
+      <a class="metric metric-lilac" routerLink="/admin/productos">
+        <span class="metric-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8.5 12 4l8 4.5v7L12 20l-8-4.5v-7Z"/><path d="m4.5 8.7 7.5 4.2 7.5-4.2M12 13v7"/></svg></span>
+        <span class="metric-label">Creaciones</span><strong>{{ loading() ? '…' : (productCount() ?? '—') }}</strong>
+        <span class="metric-foot">{{ publishedCount() ?? '—' }} publicadas <span aria-hidden="true">↗</span></span>
+      </a>
+      <a class="metric metric-cream" routerLink="/admin/cotizaciones">
+        <span class="metric-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 5.5h14v10H11l-4.5 3v-3H5v-10Z"/><path d="M8.5 9h7m-7 3h4"/></svg></span>
+        <span class="metric-label">Cotizaciones</span><strong>{{ loading() ? '…' : (quoteCount() ?? '—') }}</strong>
+        <span class="metric-foot">{{ pendingCount() ?? '—' }} por revisar <span aria-hidden="true">↗</span></span>
+      </a>
+      <a class="metric metric-rose" routerLink="/admin/categorias">
+        <span class="metric-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.5 6.5h6l2 2h7v9h-15v-11Z"/><path d="M4.5 10h15"/></svg></span>
+        <span class="metric-label">Tu catálogo</span><strong class="metric-word">A tu ritmo</strong>
+        <span class="metric-foot">Categorías y colecciones <span aria-hidden="true">↗</span></span>
+      </a>
+    </div>
+  </section>
+
+  <div class="lower-grid">
+    <section class="recent" aria-labelledby="recent-title">
+      <div class="section-title recent-title">
+        <div><p class="eyebrow">Mensajes que llegan</p><h2 id="recent-title">Cotizaciones recientes</h2></div>
+        <a class="small-link" routerLink="/admin/cotizaciones">Ver todas <span aria-hidden="true">↗</span></a>
+      </div>
+      @if (loading()) {
+        <div class="empty-state"><span class="loader-dot"></span><p>Cargando solicitudes…</p></div>
+      } @else if (recentQuotes().length) {
+        <div class="quote-list">
+          @for (quote of recentQuotes(); track quote.reference_code) {
+            <a class="quote-row" routerLink="/admin/cotizaciones">
+              <span class="quote-mark" aria-hidden="true">{{ quote.customer_name.charAt(0).toUpperCase() }}</span>
+              <span class="quote-person"><strong>{{ quote.customer_name }}</strong><small>{{ quote.reference_code }} · {{ quote.city }}</small></span>
+              <span class="quote-meta"><span class="status" [class.status-pending]="quote.status === 'pending'">{{ statusLabel(quote.status) }}</span><time>{{ dateLabel(quote.created_at) }}</time></span>
+              <span class="quote-arrow" aria-hidden="true">↗</span>
+            </a>
+          }
+        </div>
+      } @else if (recentQuotesFailed()) {
+        <div class="empty-state"><span class="empty-flower" aria-hidden="true">!</span><p>No pudimos cargar las solicitudes.</p><span>Intenta de nuevo en un momento.</span></div>
+      } @else {
+        <div class="empty-state">
+          <span class="empty-flower" aria-hidden="true">✿</span>
+          <p>Aún no llegan cotizaciones.</p>
+          <span>Cuando alguien pregunte por una creación, aparecerá aquí.</span>
+        </div>
+      }
+    </section>
+
+    <aside class="next-step">
+      <span class="next-label">Una idea para hoy</span>
+      <div class="mini-flower" aria-hidden="true">✿</div>
+      <h2>Muéstrales lo que haces</h2>
+      <p>Una foto bonita y una descripción cálida ayudan a que cada creación encuentre su hogar.</p>
+      <a routerLink="/admin/productos">Ir a mis creaciones <span aria-hidden="true">→</span></a>
+      <span class="next-seam" aria-hidden="true"></span>
+    </aside>
+  </div>
+</section>

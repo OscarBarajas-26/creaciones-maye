@@ -16,6 +16,14 @@ Las pruebas unitarias usan Vitest mediante `@angular/build:unit-test`. ESLint ve
 - La prueba comprueba una invitación válida y otra inválida, nueva contraseña, recarga de una ruta privada, salida, solicitud de recuperación, cambio de contraseña con sesión de recuperación, rechazo de la clave anterior, acceso con la nueva y denegación al retirar el rol.
 - En la nube se comprobó la aceptación de la invitación, la asociación del rol y el diff de Auth posterior. La recepción en el buzón y el establecimiento de la contraseña personal corresponden a su titular.
 
+## 2026-12-29 — Dashboard y búsquedas/indexación
+
+- Build SSR aprobado. Quedó una advertencia del presupuesto inicial de JavaScript: 507.61 kB frente a 500 kB; el administrador continúa en chunks diferidos. Los estilos de componentes no exceden el presupuesto ajustado a 8 kB.
+- Lint aprobado, 4 pruebas unitarias aprobadas y 5 E2E aprobadas.
+- En Docker se aplicó la migración `20261229143000_catalog_search_and_query_indexes.sql`. `docker exec -i supabase_db_creaciones-maye psql -U postgres -d postgres -X -v ON_ERROR_STOP=1 < tests/sql/performance-indexes.sql` aprobó búsqueda por categoría publicada, ocultamiento de borradores y verificación de índices; las 1,002 filas temporales se revirtieron y se recalcularon estadísticas.
+- `node tests/integration/admin-local.mjs` aprobó búsqueda de categoría, apertura del producto por slug, limpieza de registros temporales y el flujo de acceso. El dashboard no presentó desborde horizontal a 390×844, 768×1024 ni 1440×900.
+- Se revisó el dry-run remoto y listó únicamente esta migración. Supabase CLI no aplicó cambios porque el entorno agente no puede responder la confirmación de cambios hosted. No se midió latencia de producción: el catálogo no contiene volumen representativo.
+
 ## Historial anterior
 
 Fase 0, Fase 1 y las entregas verificables de Fase 2 se validaron el 2026-12-28. La interfaz multimedia, identidad y páginas públicas pasan build SSR con 14 rutas, lint, unitarias y las 2 E2E existentes. La migración de Storage no fue aplicada/verificada porque el stack local dejó de responder después del reset; no se declara completa.

@@ -1,11 +1,39 @@
 <div class="admin-shell">
-  <header><a routerLink="/admin">Creaciones Maye · Administración</a><nav><a routerLink="/admin/productos">Productos</a><a routerLink="/admin/categorias">Categorías</a><a routerLink="/admin/paginas">Páginas</a><a routerLink="/admin/multimedia">Multimedia</a><a routerLink="/admin/cotizaciones">Cotizaciones</a><a routerLink="/admin/configuracion">Configuración</a><button type="button" (click)="logout()">Cerrar sesión</button></nav></header>
-  @if (error()) { <p role="alert">{{ error() }}</p> }
-  <main>
-    @if (auth.authorizedUser()) {
-      <router-outlet />
-    } @else {
-      <p>Tu sesión ha terminado. <a routerLink="/admin/login">Volver a ingresar</a></p>
-    }
-  </main>
+  <header class="topbar">
+    <a class="brand" routerLink="/admin" aria-label="Creaciones Maye, inicio del panel">
+      <span class="brand-mark" aria-hidden="true"><span></span></span>
+      <span class="brand-name">Creaciones <strong>Maye</strong><small>Espacio de administración</small></span>
+    </a>
+    <div class="top-actions">
+      <a class="store-link" routerLink="/">Ver sitio <span aria-hidden="true">↗</span></a>
+      <span class="top-divider" aria-hidden="true"></span>
+      <button type="button" class="logout" (click)="logout()"><span aria-hidden="true">↪</span> Salir</button>
+    </div>
+  </header>
+
+  <div class="admin-body">
+    <aside class="sidebar" aria-label="Administración">
+      <p class="nav-label">Mi taller</p>
+      <nav>
+        <a routerLink="/admin" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" ariaCurrentWhenActive="page"><span class="nav-icon" aria-hidden="true">⌂</span>Resumen</a>
+        <a routerLink="/admin/productos" routerLinkActive="active" ariaCurrentWhenActive="page"><span class="nav-icon" aria-hidden="true">◇</span>Productos</a>
+        <a routerLink="/admin/categorias" routerLinkActive="active" ariaCurrentWhenActive="page"><span class="nav-icon" aria-hidden="true">▱</span>Categorías</a>
+        <a routerLink="/admin/cotizaciones" routerLinkActive="active" ariaCurrentWhenActive="page"><span class="nav-icon" aria-hidden="true">♡</span>Cotizaciones</a>
+        <p class="nav-label nav-secondary">Tu sitio</p>
+        <a routerLink="/admin/paginas" routerLinkActive="active" ariaCurrentWhenActive="page"><span class="nav-icon" aria-hidden="true">▤</span>Páginas</a>
+        <a routerLink="/admin/multimedia" routerLinkActive="active" ariaCurrentWhenActive="page"><span class="nav-icon" aria-hidden="true">▧</span>Multimedia</a>
+        <a routerLink="/admin/configuracion" routerLinkActive="active" ariaCurrentWhenActive="page"><span class="nav-icon" aria-hidden="true">✳</span>Identidad y apariencia</a>
+      </nav>
+      <div class="sidebar-note"><span aria-hidden="true">✿</span><p>Un detalle hecho a mano siempre lleva un poquito de corazón.</p></div>
+    </aside>
+
+    <main class="workspace">
+      @if (error()) { <p class="session-error" role="alert">{{ error() }}</p> }
+      @if (auth.authorizedUser()) {
+        <router-outlet />
+      } @else {
+        <div class="session-ended"><span aria-hidden="true">♡</span><h1>Tu sesión terminó</h1><p>Vuelve a ingresar para continuar en tu espacio de administración.</p><a routerLink="/admin/login">Volver al inicio de sesión</a></div>
+      }
+    </main>
+  </div>
 </div>

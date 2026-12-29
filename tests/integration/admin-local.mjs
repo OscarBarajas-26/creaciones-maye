@@ -25,6 +25,8 @@ const email = 'maye-' + randomUUID() + '@example.test';
 const password = randomUUID() + 'G7!';
 let browser;
 let id;
+let categoryId;
+let productId;
 let stage = 'preparación';
 try {
   browser = await chromium.launch();
@@ -71,15 +73,51 @@ try {
   await page.getByLabel('Repite la contraseña').fill(password);
   await page.getByRole('button', { name: /guardar contraseña/i }).click();
   stage = 'guardar contraseña y abrir panel';
-  await expect(page.getByRole('heading', { name: 'Panel administrativo' })).toBeVisible();
-  await page.getByRole('link', { name: 'Productos' }).click();
+  await expect(page.getByRole('heading', { name: /Un taller que crece/ })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Resumen' })).toHaveAttribute('aria-current', 'page');
+  await expect(page.getByRole('link', { name: /Creaciones Maye/ })).toBeVisible();
+  await expect(page.locator('.metric-lilac strong')).toHaveText('0');
+  await expect(page.locator('.metric-cream strong')).toHaveText('0');
+  await expect(page.getByText('Aún no llegan cotizaciones.')).toBeVisible();
+  for (const viewport of [{ width: 390, height: 844 }, { width: 768, height: 1024 }, { width: 1440, height: 900 }]) {
+    await page.setViewportSize(viewport);
+    const dimensions = await page.evaluate(() => ({
+      documentWidth: document.documentElement.scrollWidth,
+      viewportWidth: window.innerWidth,
+    }));
+    assert.equal(dimensions.documentWidth, dimensions.viewportWidth, 'El panel no debe desbordarse horizontalmente.');
+    if (viewport.width === 1440) {
+      await page.screenshot({ path: '/private/tmp/creaciones-maye-admin-dashboard.png', fullPage: true });
+    }
+  }
+  await page.setViewportSize({ width: 390, height: 844 });
+  stage = 'búsqueda indexada y detalle por slug';
+  const marker = randomUUID().replaceAll('-', '').slice(0, 10);
+  const category = await admin.from('categories').insert({
+    name: 'Colección Maye' + marker, slug: 'index-category-' + marker, status: 'published',
+  }).select('id').single();
+  assert.ok(!category.error);
+  categoryId = category.data.id;
+  const product = await admin.from('products').insert({
+    category_id: categoryId, name: 'Conejito nube', slug: 'index-product-' + marker,
+    description: 'Amigurumi de colección', status: 'published',
+  }).select('id').single();
+  assert.ok(!product.error);
+  productId = product.data.id;
+  await page.goto('/catalogo');
+  await page.getByRole('searchbox', { name: 'Buscar en el catálogo' }).fill('Colección Maye' + marker);
+  await expect(page.getByRole('link', { name: /Conejito nube/ })).toBeVisible();
+  await page.getByRole('link', { name: /Conejito nube/ }).click();
+  await expect(page.getByRole('heading', { name: 'Conejito nube' })).toBeVisible();
+
+  await page.goto('/admin/productos');
   await expect(page.getByRole('heading', { name: 'Productos', exact: true })).toBeVisible();
 
   stage = 'recarga de ruta privada';
   await page.reload();
   await expect(page.getByRole('heading', { name: 'Productos', exact: true })).toBeVisible();
   stage = 'cerrar sesión';
-  await page.getByRole('button', { name: 'Cerrar sesión' }).click();
+  await page.getByRole('button', { name: 'Salir' }).click();
   await expect(page.getByLabel('Correo electrónico')).toBeVisible();
   stage = 'solicitud de recuperación por el correo de prueba local';
   await page.getByLabel('Correo electrónico').fill(email);
@@ -111,8 +149,8 @@ try {
   await page.getByLabel('Nueva contraseña').fill(updatedPassword);
   await page.getByLabel('Repite la contraseña').fill(updatedPassword);
   await page.getByRole('button', { name: /guardar contraseña/i }).click();
-  await expect(page.getByRole('heading', { name: 'Panel administrativo' })).toBeVisible();
-  await page.getByRole('button', { name: 'Cerrar sesión' }).click();
+  await expect(page.getByRole('heading', { name: /Un taller que crece/ })).toBeVisible();
+  await page.getByRole('button', { name: 'Salir' }).click();
   stage = 'rechazar contraseña anterior y entrar con contraseña nueva';
   await page.getByLabel('Correo electrónico').fill(email);
   await page.getByLabel('Contraseña').fill(password);
@@ -120,24 +158,35 @@ try {
   await expect(page.getByRole('alert')).toContainText('No pudimos iniciar sesión');
   await page.getByLabel('Contraseña').fill(updatedPassword);
   await page.getByRole('button', { name: 'Ingresar' }).click();
-  await expect(page.getByRole('heading', { name: 'Panel administrativo' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /Un taller que crece/ })).toBeVisible();
 
   stage = 'revocar el rol sin borrar la sesión';
   const changed = await admin.from('profiles').update({ role: 'editor' }).eq('id', id);
   assert.ok(!changed.error);
-  await page.getByRole('link', { name: 'Cotizaciones' }).click();
+  await page.getByRole('link', { name: 'Cotizaciones', exact: true }).click();
   await expect(page.getByLabel('Correo electrónico')).toBeVisible();
   await expect(page.getByRole('link', { name: 'Productos' })).toHaveCount(0);
   assert.equal(failures.length, 0);
-  console.log('OK — invitación, recarga, cambio de contraseña, rechazo de contraseña anterior, login y rol revocado en Docker.');
+  console.log('OK — dashboard en 390/768/1440; búsqueda por categoría, detalle por slug, Auth y rol revocado en Docker.');
 } catch (error) {
   // Never echo browser traces, credential fields or callback URLs.
-  console.error('Falló la prueba local en', stage, error.name, error.code ?? '');
+  const detail = typeof error.message === 'string'
+    ? error.message.replace(/https?:\/\/\S+/g, '[URL]').slice(0, 500)
+    : '';
+  console.error('Falló la prueba local en', stage, error.name, error.code ?? '', detail);
   process.exitCode = 1;
 } finally {
   await browser?.close();
   server.closeAllConnections();
   server.close();
+  if (productId) {
+    const cleanup = await admin.from('products').delete().eq('id', productId);
+    assert.ok(!cleanup.error, 'No se pudo retirar el producto temporal de Docker.');
+  }
+  if (categoryId) {
+    const cleanup = await admin.from('categories').delete().eq('id', categoryId);
+    assert.ok(!cleanup.error, 'No se pudo retirar la categoría temporal de Docker.');
+  }
   if (id) {
     const cleanup = await admin.auth.admin.deleteUser(id);
     assert.ok(!cleanup.error, 'No se pudo retirar el usuario temporal de Docker.');

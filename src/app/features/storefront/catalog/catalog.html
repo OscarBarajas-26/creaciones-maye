@@ -6,12 +6,17 @@
   </div>
   <label class="search-field">
     <span>Buscar en el catálogo</span>
-    <input type="search" [value]="query()" (input)="updateQuery($event)" placeholder="Ej. amigurumi" />
+    <input type="search" [value]="query()" (input)="updateQuery($event)" placeholder="Ej. amigurumi" aria-controls="catalog-results" />
   </label>
+  @if (searching()) { <p class="search-status" role="status">Buscando creaciones…</p> }
+  @if (searchError()) { <p class="search-error" role="alert">{{ searchError() }}</p> }
   @if (products().length) {
-    <div class="product-grid">
+    <div class="product-grid" id="catalog-results" aria-live="polite">
       @for (product of products(); track product.slug) { <app-product-card [product]="product" /> }
     </div>
+    @if (!query().trim() && catalog.hasMorePublishedProducts()) {
+      <button class="load-more" type="button" (click)="loadMore()" [disabled]="loadingMore()">{{ loadingMore() ? 'Cargando…' : 'Ver más creaciones' }}</button>
+    }
   } @else {
     <p class="empty-state">No encontramos creaciones con esa búsqueda.</p>
   }

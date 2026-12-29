@@ -21,3 +21,5 @@
 - SEO base SSR-safe: títulos, descripciones, Open Graph, canonical relativo y robots.
 - Conexión del servidor y el navegador a Supabase, permisos explícitos para la API, validación de cotizaciones y pruebas de aislamiento.
 - Invitación de propietario, recuperación de contraseña en el puerto 4200, control del rol en cada sección y prueba de navegador contra Auth local.
+- Dashboard administrativo artesanal con métricas reales y actividad reciente; navegación adaptable para móvil.
+- Búsqueda de catálogo indexada por producto y categoría, carga en páginas y consulta de detalle por slug.

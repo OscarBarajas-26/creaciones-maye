@@ -38,6 +38,9 @@
 - [x] Invitar al propietario en la nube y comprobar su rol sin publicar datos de la cuenta.
 - [x] Verificar invitación, login, recuperación, cierre de sesión y revocación de rol en Docker.
 - [x] Ajustar las URLs de Auth del entorno local y remoto al puerto 4200.
+- [x] Sustituir el mensaje de Fase 0 por un dashboard con métricas reales, actividad reciente y navegación administrativa responsive.
+- [x] Implementar búsqueda de catálogo por nombre, descripción y categoría, consulta directa de productos por slug y carga paginada.
+- [x] Agregar índices de consulta, búsqueda trigram y claves foráneas; aplicar y validar la migración en Docker local.
 
 ## En progreso
 
@@ -46,9 +49,10 @@
 ## Pendientes
 
 - [ ] Completar CMS publicado, apariencia validada y biblioteca multimedia real.
-- [ ] Completar el dashboard, la gestión de productos con fotos y la personalización por ítem.
+- [ ] Completar la gestión de productos con fotografías y la personalización por ítem.
 - [ ] Completar el flujo de cotización personalizada, adjuntos privados, precios, historial y enlaces de WhatsApp.
 - [ ] Validar despliegue y SSR en Cloudflare.
+- [ ] Aplicar al proyecto Supabase de producción la migración de búsqueda e índices después de confirmación explícita.
 
 ## Fase 1 — verificación
 
@@ -59,4 +63,4 @@
 
 ## Bloqueadas
 
-- Ninguna.
+- Aplicación de `20261229143000_catalog_search_and_query_indexes.sql` a Supabase de producción: CLI requiere confirmación interactiva; el intento no cambió la base remota.

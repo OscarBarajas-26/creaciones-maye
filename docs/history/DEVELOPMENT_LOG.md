@@ -187,3 +187,14 @@
 - El propietario informó que el reset iniciado fuera de la app regresaba al puerto 3000. La lista de redirecciones ya admitía la activación, pero no se había corregido la URL predeterminada. Se cambió en la nube y en la configuración local. La simulación se limitó a dos propiedades de Auth y la comparación posterior quedó sin diferencias.
 - Se probaron el cambio real de contraseña de la cuenta temporal, el rechazo de la anterior, inicio de sesión, cierre y revocación de rol. SSR y lint pasaron junto a 4 unitarias y 5 E2E. Se retiraron las cuentas de prueba y la configuración temporal de comparación. No se enviaron correos adicionales de recuperación desde las pruebas.
 - Siguiente tarea recomendada, verificar que los datos publicados de Supabase se respeten en el HTML inicial y al abrir enlaces directos.
+
+## 2026-12-29 — Dashboard administrativo y rendimiento del catálogo
+
+- Objetivo: retirar el mensaje heredado de Fase 0, mejorar el panel para uso diario y revisar índices/consultas de catálogo.
+- Tareas realizadas: se rediseñó dashboard y navegación; se conectaron conteos y cotizaciones recientes a datos reales; se añadieron estados diferenciados de carga, vacío y error; se hizo búsqueda remota indexada por nombre, descripción y categoría; la vista de producto ahora consulta el slug y el catálogo inicial se pagina.
+- Archivos modificados: `src/app/features/admin/dashboard/`, `src/app/layouts/admin-layout/`, `src/app/core/services/catalog.service.ts`, `src/app/features/storefront/catalog/`, `src/app/features/storefront/product-detail/`, `supabase/migrations/20261229143000_catalog_search_and_query_indexes.sql`, pruebas SQL/de integración y documentación.
+- Decisiones: se usó `pg_trgm` con índices parciales para texto de contenido publicado, una función `SECURITY INVOKER` con RLS para combinar coincidencias, y consultas limitadas para la carga inicial. No se afirmó un tiempo de respuesta de producción sin datos representativos.
+- Pruebas ejecutadas: build SSR aprobado con advertencia del bundle inicial 7.61 kB sobre el presupuesto 500 kB; lint aprobado; 4 unitarias y 5 E2E aprobadas; prueba SQL de búsqueda, RLS e índices aprobada en Docker; integración Auth, búsqueda y detalle por slug aprobada; revisión visual del dashboard en 390×844, 768×1024 y 1440×900.
+- Errores o bloqueos: Supabase CLI exigió confirmación para modificar producción y no aplicó la migración remota. La prueba inicial de plan buscaba forzar el índice trigram con un conjunto pequeño; el optimizador eligió el índice de fecha. Se cambió la verificación para comprobar comportamiento, RLS e índice sin afirmar un plan artificial.
+- Estado final: cambios probados localmente; migración remota de búsqueda/índices pendiente de confirmación.
+- Siguiente tarea recomendada: confirmar y aplicar la migración remota, luego verificar búsqueda y producto publicado contra Supabase cloud.
