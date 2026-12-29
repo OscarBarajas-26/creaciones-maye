@@ -179,3 +179,11 @@
 - Las primeras consultas a npm fallaron por DNS del entorno aislado. La CLI instalada funcionó con acceso autorizado. La primera simulación de configuración incluía cambios ajenos a la invitación y se descartó. La consulta inicial del catálogo remoto dio 404 antes de las migraciones y 200 después.
 - Pasaron compilación SSR, lint, 4 unitarias, 4 E2E, validación SQL transaccional y pruebas de Auth y archivos en Docker. Se verificaron permisos públicos en la nube.
 - El siguiente paso es probar la activación, completar la autorización del panel y enviar la invitación solicitada.
+
+## 2026-12-29 — Activación y recuperación de la cuenta propietaria
+
+- Se modificaron las rutas, AuthService, el guard, el login, el layout del panel, supabase/config.jsonc y las pruebas de acceso. Se validó el rol también con sesión preexistente. Tras autorización se envió una invitación y se verificó un único perfil propietario en la nube.
+- El primer intento local no recargó el documento al cambiar únicamente el fragmento. Se corrigió el escenario abriendo el enlace desde un documento independiente. El flujo completo de Auth pasó en Chromium con un usuario desechable de Docker.
+- El propietario informó que el reset iniciado fuera de la app regresaba al puerto 3000. La lista de redirecciones ya admitía la activación, pero no se había corregido la URL predeterminada. Se cambió en la nube y en la configuración local. La simulación se limitó a dos propiedades de Auth y la comparación posterior quedó sin diferencias.
+- Se probaron el cambio real de contraseña de la cuenta temporal, el rechazo de la anterior, inicio de sesión, cierre y revocación de rol. SSR y lint pasaron junto a 4 unitarias y 5 E2E. Se retiraron las cuentas de prueba y la configuración temporal de comparación. No se enviaron correos adicionales de recuperación desde las pruebas.
+- Siguiente tarea recomendada, verificar que los datos publicados de Supabase se respeten en el HTML inicial y al abrir enlaces directos.

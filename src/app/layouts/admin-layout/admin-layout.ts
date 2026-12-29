@@ -1,7 +1,6 @@
-import { Component } from '@angular/core';
-import { RouterLink, RouterOutlet } from '@angular/router';
+import { Component, inject, signal } from '@angular/core';
+import { Router, RouterLink, RouterOutlet } from '@angular/router';
 import { AuthService } from '../../core/auth/auth.service';
-import { inject } from '@angular/core';
 
 @Component({
   selector: 'app-admin-layout',
@@ -11,6 +10,15 @@ import { inject } from '@angular/core';
 })
 export class AdminLayout {
   readonly auth = inject(AuthService);
+  private readonly router = inject(Router);
+  readonly error = signal('');
 
-  async logout(): Promise<void> { await this.auth.signOut(); }
+  async logout(): Promise<void> {
+    try {
+      await this.auth.signOut();
+      await this.router.navigateByUrl('/admin/login', { replaceUrl: true });
+    } catch {
+      this.error.set('No pudimos cerrar la sesión. Intenta nuevamente.');
+    }
+  }
 }

@@ -1,4 +1,11 @@
 <div class="admin-shell">
   <header><a routerLink="/admin">Creaciones Maye · Administración</a><nav><a routerLink="/admin/productos">Productos</a><a routerLink="/admin/categorias">Categorías</a><a routerLink="/admin/paginas">Páginas</a><a routerLink="/admin/multimedia">Multimedia</a><a routerLink="/admin/cotizaciones">Cotizaciones</a><a routerLink="/admin/configuracion">Configuración</a><button type="button" (click)="logout()">Cerrar sesión</button></nav></header>
-  <main><router-outlet /></main>
+  @if (error()) { <p role="alert">{{ error() }}</p> }
+  <main>
+    @if (auth.authorizedUser()) {
+      <router-outlet />
+    } @else {
+      <p>Tu sesión ha terminado. <a routerLink="/admin/login">Volver a ingresar</a></p>
+    }
+  </main>
 </div>

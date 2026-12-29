@@ -2,3 +2,11 @@
 .admin-shell { min-height: 100vh; background: #f3eef8; }
 header { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 20px 32px; color: white; background: var(--color-primary-dark); font-weight: 700; } nav { display: flex; align-items: center; gap: 16px; } button { border: 1px solid rgba(255,255,255,.7); padding: 8px 12px; color: white; background: transparent; border-radius: 8px; font: inherit; cursor: pointer; }
 main { width: min(calc(100% - 40px), 1200px); margin: 32px auto; }
+
+header, nav { flex-wrap: wrap; }
+main a { color: var(--color-primary-dark); text-decoration: underline; }
+@media (max-width: 760px) {
+  header { padding: 16px 20px; gap: 18px; }
+  nav { gap: 12px 18px; font-size: .925rem; }
+  nav a { padding-block: 6px; }
+}

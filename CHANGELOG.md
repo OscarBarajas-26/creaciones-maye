@@ -20,3 +20,4 @@
 - Lectura pública de páginas CMS publicadas con fallback local SSR-safe.
 - SEO base SSR-safe: títulos, descripciones, Open Graph, canonical relativo y robots.
 - Conexión del servidor y el navegador a Supabase, permisos explícitos para la API, validación de cotizaciones y pruebas de aislamiento.
+- Invitación de propietario, recuperación de contraseña en el puerto 4200, control del rol en cada sección y prueba de navegador contra Auth local.

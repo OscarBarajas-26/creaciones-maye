@@ -20,7 +20,7 @@ export class SupabaseService {
       auth: {
         persistSession: this.browser,
         autoRefreshToken: this.browser,
-        detectSessionInUrl: this.browser && location.pathname === '/admin/activar',
+        detectSessionInUrl: false,
       },
     });
   }

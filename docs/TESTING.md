@@ -9,6 +9,13 @@ Las pruebas unitarias usan Vitest mediante `@angular/build:unit-test`. ESLint ve
 - Una prueba adicional en Docker verificó una invitación de Auth, carga en ambos buckets públicos y acceso denegado al archivo privado sin autorización. Se comprobó una URL firmada y se retiraron el usuario y archivos temporales.
 - En la nube Auth, catálogo y contenido devolvieron 200. Los visitantes recibieron 401 al consultar perfiles y cotizaciones. El servidor en localhost entregó la configuración del proyecto sin incluir el script de desarrollo anterior.
 
+## 2026-12-29 — Acceso y cambio de contraseña
+
+- Compilación SSR, lint, 4 unitarias y 5 E2E aprobadas. Chromium verificó el login en 390×844, 768×1024 y 1440×900. En los tres casos el catálogo consultó el proyecto correcto sin errores de consola.
+- Con Docker y los servicios de Auth y REST locales encendidos, ejecutar `npm run build` y luego `node tests/integration/admin-local.mjs`. La prueba usa el servidor compilado y fuerza el destino a la API local. Crea una cuenta de prueba efímera y la retira al finalizar.
+- La prueba comprueba una invitación válida y otra inválida, nueva contraseña, recarga de una ruta privada, salida, solicitud de recuperación, cambio de contraseña con sesión de recuperación, rechazo de la clave anterior, acceso con la nueva y denegación al retirar el rol.
+- En la nube se comprobó la aceptación de la invitación, la asociación del rol y el diff de Auth posterior. La recepción en el buzón y el establecimiento de la contraseña personal corresponden a su titular.
+
 ## Historial anterior
 
 Fase 0, Fase 1 y las entregas verificables de Fase 2 se validaron el 2026-12-28. La interfaz multimedia, identidad y páginas públicas pasan build SSR con 14 rutas, lint, unitarias y las 2 E2E existentes. La migración de Storage no fue aplicada/verificada porque el stack local dejó de responder después del reset; no se declara completa.

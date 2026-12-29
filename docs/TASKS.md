@@ -35,14 +35,16 @@
 - [x] Comprobar RLS, cuotas por teléfono, privacidad de archivos y lectura pública remota.
 - [x] Conectar Angular y SSR al proyecto indicado mediante configuración local excluida de Git.
 
+- [x] Invitar al propietario en la nube y comprobar su rol sin publicar datos de la cuenta.
+- [x] Verificar invitación, login, recuperación, cierre de sesión y revocación de rol en Docker.
+- [x] Ajustar las URLs de Auth del entorno local y remoto al puerto 4200.
+
 ## En progreso
 
-- [ ] Activación e inicio de sesión del propietario.
 - [ ] Aislar las demostraciones del catálogo publicado.
 
 ## Pendientes
 
-- [ ] Probar login local con usuario administrativo real.
 - [ ] Completar CMS publicado, apariencia validada y biblioteca multimedia real.
 - [ ] Completar el dashboard, la gestión de productos con fotos y la personalización por ítem.
 - [ ] Completar el flujo de cotización personalizada, adjuntos privados, precios, historial y enlaces de WhatsApp.

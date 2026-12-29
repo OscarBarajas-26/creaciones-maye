@@ -16,10 +16,21 @@ export const routes: Routes = [
       { path: 'producto/:slug', loadComponent: () => import('./features/storefront/product-detail/product-detail').then((m) => m.ProductDetail) }
     ]
   },
+  { path: 'admin/login', loadComponent: () => import('./features/admin/login/login').then((m) => m.Login) },
+  {
+    path: 'admin/cambiar-contrasena',
+    data: { reset: true },
+    loadComponent: () => import('./features/admin/login/login').then((m) => m.Login)
+  },
+  {
+    path: 'admin/activar',
+    data: { activate: true },
+    loadComponent: () => import('./features/admin/login/login').then((m) => m.Login)
+  },
   {
     path: 'admin',
     loadComponent: () => import('./layouts/admin-layout/admin-layout').then((m) => m.AdminLayout),
-    canActivate: [adminGuard],
+    canActivateChild: [adminGuard],
     children: [
       { path: '', loadComponent: () => import('./features/admin/dashboard/dashboard').then((m) => m.Dashboard) },
       { path: 'productos', loadComponent: () => import('./features/admin/products/products').then((m) => m.Products) },
@@ -30,6 +41,5 @@ export const routes: Routes = [
       { path: 'cotizaciones', loadComponent: () => import('./features/admin/quotes-admin/quotes-admin').then((m) => m.QuotesAdmin) }
     ]
   },
-  { path: 'admin/login', loadComponent: () => import('./features/admin/login/login').then((m) => m.Login) },
   { path: '**', loadComponent: () => import('./features/storefront/not-found/not-found').then((m) => m.NotFound) }
 ];
