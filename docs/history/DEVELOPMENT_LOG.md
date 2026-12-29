@@ -209,3 +209,14 @@
 - Errores o bloqueos: la auditoría npm no pudo consultar el registry por DNS. El dominio todavía no se probó desde Cloudflare; migración de búsqueda y `site_url`/redirects de Auth remotos requieren autorización aparte.
 - Estado final: configuración local de Cloudflare preparada y verificada, sin despliegue.
 - Siguiente tarea recomendada: autorizar/aplicar migración de catálogo y URLs de Auth; configurar secrets en Cloudflare y desplegar el Worker al dominio.
+
+## 2026-12-29 — Corrección del build de Worker en CI
+
+- Objetivo: resolver el error de Cloudflare `No matching export ... handleCloudflareRequest`.
+- Tareas realizadas: se identificó que el build SSR Node no exporta la función del entrypoint Cloudflare. Se añadió `build.command: npm run build:cloudflare` a `wrangler.jsonc`, para que `npx wrangler deploy` cree el bundle neutral correcto antes de empaquetar. Se aclaró en la guía cómo configurar Build/Deploy commands en Workers Builds.
+- Archivos modificados: `wrangler.jsonc`, `docs/DEPLOYMENT.md`, `docs/TESTING.md` y este registro.
+- Decisión: declarar el build específico en configuración Wrangler como defensa ante un build previo equivocado del CI.
+- Pruebas ejecutadas: `npx wrangler deploy --dry-run --outdir=/private/tmp/creaciones-maye-worker-dry-run` ejecutó el custom build Cloudflare, leyó 32 assets y empaquetó 2048.62 kB sin publicar.
+- Errores o bloqueos: no se ha hecho deploy real, por lo que no se validaron secrets, dominio ni Auth remoto.
+- Estado final: el flujo local de deploy dry-run ya resuelve el export faltante.
+- Siguiente tarea recomendada: confirmar el pipeline de Cloudflare con esta versión y revisar el deployment real después de configurar los secrets.

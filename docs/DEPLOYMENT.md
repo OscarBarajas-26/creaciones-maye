@@ -19,7 +19,9 @@ npm run build:cloudflare
 npm run preview:cloudflare
 ```
 
-Para desplegar, primero configurar los dos secrets en el Worker desde Cloudflare y después ejecutar `npm run deploy:cloudflare`. Ese comando construye y publica el Worker; no se ha ejecutado en esta sesión. Confirmar en Cloudflare que el dominio personalizado esté asociado al Worker `creaciones-maye`, probar `/`, `/catalogo`, una URL de producto y archivos estáticos, y revisar logs de Worker.
+`wrangler.jsonc` configura `build.command` como `npm run build:cloudflare`. Así `npx wrangler deploy` reconstruye el bundle neutral requerido por Workers, aunque el build anterior del CI haya generado la salida SSR de Node. En Cloudflare Workers Builds se puede usar `npm run build:cloudflare` como Build command y `npx wrangler deploy` como Deploy command; evitar ejecutar dos builds redundantes si se cambia esa configuración.
+
+Configurar los dos secrets del Worker desde Cloudflare y luego ejecutar `npm run deploy:cloudflare` o permitir el deploy del CI. El despliegue real no se ha ejecutado en esta sesión. Confirmar en Cloudflare que el dominio personalizado esté asociado al Worker `creaciones-maye`, probar `/`, `/catalogo`, una URL de producto y archivos estáticos, y revisar logs de Worker.
 
 Para preview local se puede usar `.dev.vars` (ignorado por Git), siguiendo `.dev.vars.example`. `.env.local` se carga durante `wrangler dev` por la configuración local. No copiar credenciales al repositorio ni a logs.
 

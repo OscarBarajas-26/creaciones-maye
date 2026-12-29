@@ -2,6 +2,9 @@
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "creaciones-maye",
   "main": "worker.mjs",
+  "build": {
+    "command": "npm run build:cloudflare"
+  },
   "compatibility_date": "2026-12-29",
   "observability": { "enabled": true },
   "routes": [
