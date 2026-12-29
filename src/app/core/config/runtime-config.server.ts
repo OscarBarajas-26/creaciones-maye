@@ -1,13 +1,20 @@
-import { existsSync, readFileSync } from 'node:fs';
-import { parseEnv } from 'node:util';
 import { publicConfig } from './runtime-config';
 
-// Never serialize process.env or an entire dotenv file into the rendered page.
-const { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } = process.env;
-const useFile = SUPABASE_URL === undefined && SUPABASE_PUBLISHABLE_KEY === undefined;
-const local = useFile && existsSync('.env.local') ? parseEnv(readFileSync('.env.local', 'utf8')) : {};
+interface RuntimeEnvironment {
+  readonly SUPABASE_URL?: string;
+  readonly SUPABASE_PUBLISHABLE_KEY?: string;
+}
 
-export const serverRuntimeConfig = publicConfig(
-  SUPABASE_URL ?? local['SUPABASE_URL'],
-  SUPABASE_PUBLISHABLE_KEY ?? local['SUPABASE_PUBLISHABLE_KEY'],
-);
+interface RuntimeRequestContext {
+  readonly env?: RuntimeEnvironment;
+}
+
+export function serverRuntimeConfig(context?: unknown) {
+  const workerEnvironment = (context as RuntimeRequestContext | undefined)?.env;
+  const nodeEnvironment = (globalThis as typeof globalThis & {
+    process?: { env?: RuntimeEnvironment };
+  }).process?.env;
+  const environment = workerEnvironment ?? nodeEnvironment;
+
+  return publicConfig(environment?.SUPABASE_URL, environment?.SUPABASE_PUBLISHABLE_KEY);
+}

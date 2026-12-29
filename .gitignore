@@ -40,6 +40,8 @@ testem.log
 .env
 .env.*
 !.env.example
+/.dev.vars
+/.wrangler
 /public/runtime-config.local.js
 __screenshots__/
 

@@ -1,5 +1,5 @@
 import {
-  ApplicationConfig, inject, mergeApplicationConfig, provideAppInitializer, TransferState
+  ApplicationConfig, inject, mergeApplicationConfig, provideAppInitializer, REQUEST_CONTEXT, TransferState
 } from '@angular/core';
 import { provideServerRendering, withRoutes } from '@angular/ssr';
 import { appConfig } from './app.config';
@@ -11,7 +11,7 @@ const serverConfig: ApplicationConfig = {
   providers: [
     provideServerRendering(withRoutes(serverRoutes)),
     provideAppInitializer(() => {
-      inject(TransferState).set(runtimeConfigKey, serverRuntimeConfig);
+      inject(TransferState).set(runtimeConfigKey, serverRuntimeConfig(inject(REQUEST_CONTEXT, { optional: true })));
     })
   ]
 };

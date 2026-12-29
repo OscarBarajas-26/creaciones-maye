@@ -3,13 +3,16 @@
   "version": "0.0.0",
   "scripts": {
     "ng": "ng",
-    "start": "ng serve",
+    "start": "node --env-file-if-exists=.env.local ./node_modules/@angular/cli/bin/ng.js serve",
     "build": "ng build",
+    "build:cloudflare": "ng build --configuration cloudflare",
+    "preview:cloudflare": "npm run build:cloudflare && wrangler dev",
+    "deploy:cloudflare": "npm run build:cloudflare && wrangler deploy",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "lint": "ng lint",
     "e2e": "playwright test",
-    "serve:ssr:creaciones-maye": "node dist/creaciones-maye/server/server.mjs"
+    "serve:ssr:creaciones-maye": "node --env-file-if-exists=.env.local dist/creaciones-maye/server/server.mjs"
   },
   "prettier": {
     "printWidth": 100,
@@ -55,6 +58,7 @@
     "eslint": "^9.39.5",
     "jsdom": "^27.1.0",
     "typescript": "~5.9.2",
-    "vitest": "^4.0.8"
+    "vitest": "^4.0.8",
+    "wrangler": "^4.176.0"
   }
 }

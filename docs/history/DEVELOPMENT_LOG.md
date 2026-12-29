@@ -198,3 +198,14 @@
 - Errores o bloqueos: Supabase CLI exigió confirmación para modificar producción y no aplicó la migración remota. La prueba inicial de plan buscaba forzar el índice trigram con un conjunto pequeño; el optimizador eligió el índice de fecha. Se cambió la verificación para comprobar comportamiento, RLS e índice sin afirmar un plan artificial.
 - Estado final: cambios probados localmente; migración remota de búsqueda/índices pendiente de confirmación.
 - Siguiente tarea recomendada: confirmar y aplicar la migración remota, luego verificar búsqueda y producto publicado contra Supabase cloud.
+
+## 2026-12-29 — Preparación de Cloudflare Workers
+
+- Objetivo: adaptar SSR al runtime de Workers y preparar el dominio de Creaciones Maye.
+- Tareas realizadas: se creó el entrypoint Cloudflare basado en Angular `AngularAppEngine`, se pasó la configuración server-side desde el contexto de request, se configuraron Wrangler y assets con enrutamiento selectivo, se fijó `creacionesmaye.baramado.com.co` y se actualizó SEO canónico. Se documentaron build, preview, secrets y bloqueos remotos.
+- Archivos modificados: `angular.json`, `package.json` y lockfile, `.gitignore`, `src/app/app.config.server.ts`, configuración SSR y SEO, pruebas E2E y unitarias, `src/cloudflare.ts`, `worker.mjs`, `wrangler.jsonc`, `.dev.vars.example`, README y documentación de despliegue/decisiones/estado.
+- Decisiones: mantener Wrangler y el adapter SSR oficial; usar Worker para páginas y binding de assets para recursos estáticos. No ejecutar despliegue ni modificar configuración remota de Supabase.
+- Pruebas ejecutadas: build SSR aprobado con advertencia de 7.61 kB sobre el presupuesto JS de 500 kB; lint aprobado; 6 unitarias y 5 E2E aprobadas; build Cloudflare aprobado; preview Wrangler local respondió 200 para HTML SSR y JavaScript estático con MIME correcto; `git diff --check` limpio.
+- Errores o bloqueos: la auditoría npm no pudo consultar el registry por DNS. El dominio todavía no se probó desde Cloudflare; migración de búsqueda y `site_url`/redirects de Auth remotos requieren autorización aparte.
+- Estado final: configuración local de Cloudflare preparada y verificada, sin despliegue.
+- Siguiente tarea recomendada: autorizar/aplicar migración de catálogo y URLs de Auth; configurar secrets en Cloudflare y desplegar el Worker al dominio.

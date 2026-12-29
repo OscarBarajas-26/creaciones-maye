@@ -34,7 +34,8 @@
               "allowedHosts": [
                 "localhost",
                 "127.0.0.1",
-                "tavern-bright-stopping.ngrok-free.dev"
+                "tavern-bright-stopping.ngrok-free.dev",
+                "creacionesmaye.baramado.com.co"
               ]
             },
             "ssr": {
@@ -47,6 +48,25 @@
                 {
                   "type": "initial",
                   "maximumWarning": "500kB",
+                  "maximumError": "1MB"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "8kB",
+                  "maximumError": "12kB"
+                }
+              ],
+              "outputHashing": "all"
+            },
+            "cloudflare": {
+              "ssr": {
+                "entry": "src/cloudflare.ts",
+                "experimentalPlatform": "neutral"
+              },
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "600kB",
                   "maximumError": "1MB"
                 },
                 {

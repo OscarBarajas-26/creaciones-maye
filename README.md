@@ -1,74 +1,32 @@
 # Creaciones Maye
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.0.4.
+Aplicación Angular 21 standalone para presentar productos tejidos y gestionar solicitudes de cotización. El sitio público usa SSR; la administración está cargada de forma diferida. El despliegue objetivo es Cloudflare Workers en `https://creacionesmaye.baramado.com.co`.
 
-## Development server
-
-To start a local development server, run:
+## Desarrollo local
 
 ```bash
-ng serve
-```
-
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
-# Estado del proyecto
-
-Fase 0: base Angular 21 standalone con SSR, documentación persistente, SCSS, layouts mínimos y rutas iniciales. No hay Supabase, autenticación, catálogo real ni cotizaciones implementadas todavía.
-
-## Comandos
-
-```bash
-npm install
+npm ci
 npm start
+```
+
+La app queda disponible en `http://localhost:4200`. Para integrar Supabase localmente, configurar `.env.local` con `SUPABASE_URL` y `SUPABASE_PUBLISHABLE_KEY`; nunca guardar service role keys en el cliente o en Git.
+
+## Validaciones
+
+```bash
 npm run build
 npm run lint
 npm test -- --watch=false
+npm run e2e
 ```
 
-Consulta `AGENTS.md` y `docs/` antes de realizar cambios.
+## Cloudflare
+
+```bash
+npm run build:cloudflare
+npm run preview:cloudflare
+```
+
+El despliegue usa `wrangler.jsonc` y requiere configurar `SUPABASE_URL` y `SUPABASE_PUBLISHABLE_KEY` como secrets del Worker. `npm run deploy:cloudflare` publica el Worker y solo debe ejecutarse cuando la configuración remota esté lista.
+
+Consulta [AGENTS.md](AGENTS.md), [estado actual](docs/CURRENT_STATE.md), [tareas](docs/TASKS.md) y [guía de despliegue](docs/DEPLOYMENT.md) antes de continuar el desarrollo.

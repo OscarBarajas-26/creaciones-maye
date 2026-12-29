@@ -51,7 +51,9 @@
 - [ ] Completar CMS publicado, apariencia validada y biblioteca multimedia real.
 - [ ] Completar la gestión de productos con fotografías y la personalización por ítem.
 - [ ] Completar el flujo de cotización personalizada, adjuntos privados, precios, historial y enlaces de WhatsApp.
-- [ ] Validar despliegue y SSR en Cloudflare.
+- [x] Preparar Worker SSR, binding de assets y dominio personalizado Cloudflare; validar build y preview local.
+- [ ] Publicar Worker en Cloudflare y verificar dominio, secrets y rutas reales.
+- [ ] Actualizar y validar `site_url` y redirecciones de Auth del proyecto Supabase al dominio de producción.
 - [ ] Aplicar al proyecto Supabase de producción la migración de búsqueda e índices después de confirmación explícita.
 
 ## Fase 1 — verificación

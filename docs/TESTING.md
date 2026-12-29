@@ -26,6 +26,13 @@ Las pruebas unitarias usan Vitest mediante `@angular/build:unit-test`. ESLint ve
 
 ## Historial anterior
 
+## 2026-12-29 — Preparación Cloudflare Workers
+
+- `npm run build:cloudflare`: aprobado. El servidor se generó con plataforma neutral y entrypoint de `AngularAppEngine`; el bundle inicial del navegador fue 507.61 kB, 7.61 kB por encima del presupuesto general de 500 kB.
+- Preview local de Wrangler: `GET /` devolvió `200 text/html` con contenido SSR; `HEAD /main-CK2Y7PY7.js` devolvió `200 text/javascript; charset=utf-8`. El enrutamiento selectivo mantiene los bundles fuera de SSR.
+- No se desplegó ni se verificó el dominio público, los secrets en Cloudflare o la configuración de Auth remota.
+- `npm audit --omit=dev` no pudo consultar el endpoint de auditoría por fallo DNS (`ENOTFOUND registry.npmjs.org`); el estado de vulnerabilidades de dependencias de producción no quedó verificado.
+
 Fase 0, Fase 1 y las entregas verificables de Fase 2 se validaron el 2026-12-28. La interfaz multimedia, identidad y páginas públicas pasan build SSR con 14 rutas, lint, unitarias y las 2 E2E existentes. La migración de Storage no fue aplicada/verificada porque el stack local dejó de responder después del reset; no se declara completa.
 
 La edición de productos, el CMS inicial y el consumo público de páginas publicadas también fueron validados con build SSR, lint, 1 prueba unitaria y 4 pruebas E2E aprobadas. El CMS añadió una ruta administrativa diferida y el build prerenderizó 15 rutas.

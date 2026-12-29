@@ -23,3 +23,4 @@
 - Invitación de propietario, recuperación de contraseña en el puerto 4200, control del rol en cada sección y prueba de navegador contra Auth local.
 - Dashboard administrativo artesanal con métricas reales y actividad reciente; navegación adaptable para móvil.
 - Búsqueda de catálogo indexada por producto y categoría, carga en páginas y consulta de detalle por slug.
+- Preparación de Cloudflare Workers con Angular SSR, serving de assets estáticos y dominio objetivo de Creaciones Maye.
