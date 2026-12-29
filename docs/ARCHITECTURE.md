@@ -1,7 +1,7 @@
 # Arquitectura
 
-La aplicación es un único proyecto Angular 21 standalone con SSR mediante `@angular/ssr`. El sitio público y el administrador usan layouts independientes; las rutas administrativas se cargarán de forma diferida cuando se implemente el módulo.
+La aplicación es un único proyecto Angular 21 standalone con SSR mediante `@angular/ssr`. El sitio público y el administrador usan layouts independientes; las rutas administrativas se cargan de forma diferida.
 
 Capas previstas: `core` para infraestructura y seguridad; `shared` para modelos, utilidades y componentes con responsabilidad clara; `layouts` para composición; `features` para casos de uso; y `supabase` para migraciones, funciones y seed.
 
-En Fase 0 sólo existe el shell de rutas y layouts. Los datos son locales únicamente para el estado inicial.
+El servidor de Angular lee la configuración en el arranque. TransferState entrega la configuración pública durante el renderizado sin depender de un segundo script local. El servidor produce HTML por petición. El panel y la cotización llevan cabeceras para evitar indexación y almacenamiento en caché. Las pruebas E2E arrancan una instancia separada sin configuración de nube.

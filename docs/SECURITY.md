@@ -1,5 +1,9 @@
 # Seguridad
 
-En Fase 0 no se procesan datos de clientes ni existe autenticación. El SSR se mantiene mediante el entrypoint generado por Angular.
+La configuración compartida por SSR solo admite la URL local o la de un proyecto Supabase y su clave publicable. El navegador gestiona su sesión. El servidor usa un cliente anónimo por aplicación SSR, sin persistencia de tokens. No incluir claves privadas en los archivos públicos, en las variables de la aplicación Angular ni en los registros.
 
-Principios futuros: nunca exponer la service role key; usar Auth y RLS; proteger cotizaciones y adjuntos privados; validar en servidor; limitar solicitudes públicas; validar archivos y enlaces; auditar cambios administrativos; y no indexar administración, borradores ni cotizaciones privadas.
+Los visitantes leen contenido publicado. RLS y los permisos SQL restringen los cambios a perfiles autorizados. La API de la aplicación no permite escribir roles. Solo administración de confianza puede asociar una cuenta de Auth con un perfil propietario.
+
+Las solicitudes públicas pasan por `create_quote_request`, que exige consentimiento, valida la lista y limita a cinco solicitudes por teléfono normalizado en diez minutos. Este control parcial no cubre spam con números rotativos. Las imágenes admitidas en Storage son JPEG, PNG y WebP de hasta 5 MiB. Las imágenes del catálogo y del sitio son públicas. Las referencias de clientes deben quedarse en el bucket privado y consultarse con enlaces firmados de corta duración.
+
+Quedan pendientes la inspección del contenido binario, la protección adicional contra abuso y la auditoría completa de operaciones administrativas.

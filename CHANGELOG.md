@@ -19,3 +19,4 @@
 - Constructor CMS inicial con páginas y bloques tipados, sin HTML/CSS/JavaScript arbitrario.
 - Lectura pública de páginas CMS publicadas con fallback local SSR-safe.
 - SEO base SSR-safe: títulos, descripciones, Open Graph, canonical relativo y robots.
+- Conexión del servidor y el navegador a Supabase, permisos explícitos para la API, validación de cotizaciones y pruebas de aislamiento.

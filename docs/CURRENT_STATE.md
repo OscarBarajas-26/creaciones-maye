@@ -1,11 +1,9 @@
 # Estado actual
 
-Fecha: 2026-12-28
+29 de diciembre de 2026
 
-El repositorio parte de un esqueleto Angular 21 existente. Fase 0 y Fase 1 están completadas. La entrega actual mantiene Fase 2 parcialmente completada: existe configuración administrativa de identidad/apariencia, edición y archivado inicial de productos, un constructor CMS de bloques permitidos conectado al consumo público de páginas publicadas, una biblioteca multimedia Angular con subida preparada para Supabase Storage y páginas públicas informativas con 404 personalizada; la migración de Storage aún no fue validada localmente porque el stack Docker no respondió.
+Creaciones Maye utiliza Angular standalone con SSR por petición. La CLI de este entorno está vinculada al proyecto de Supabase de Creaciones Maye. El navegador recibe solo la URL y la clave publicable desde el servidor. Las cuatro migraciones se probaron en Docker y se aplicaron en la nube sin datos de ejemplo.
 
-Todavía no existe conexión con el proyecto remoto, CMS, biblioteca multimedia ni CRUD administrativo completo. El catálogo consulta productos publicados con runtime Supabase y conserva fallback local sin configuración. El formulario usa el RPC seguro. La administración exige sesión y perfil `owner` o `admin`; RLS sigue siendo la protección definitiva. Las credenciales proporcionadas por el propietario no se guardaron en el repositorio.
+En la verificación inicial del proyecto remoto no había usuarios, productos ni cotizaciones. Hay 20 tablas con RLS, 31 políticas en public, tres buckets y cinco políticas de Storage. Auth respondió correctamente. La API permite leer el catálogo publicado y rechaza a visitantes que consulten perfiles o cotizaciones.
 
-Verificación de esta sesión: `npm run build` aprobado con 15 rutas prerenderizadas; `npm run lint` aprobado; `npm test -- --watch=false` aprobado; `npm run e2e` aprobó 4 pruebas. La validación de la migración Storage y persistencia de identidad quedan pendientes por stack Docker detenido.
-
-Siguiente tarea recomendada: levantar Supabase local, aplicar/verificar Storage, probar subida real y generar sitemap con el dominio definitivo.
+El sitio tiene navegación, catálogo, páginas informativas y solicitudes básicas. El panel permite gestionar parte del catálogo y del contenido. Faltan la activación inicial del propietario, verificar el panel autenticado y evitar que los productos de demostración oculten fallos de conexión. El CMS, personalización, cotizaciones con adjuntos y la preparación para producción siguen pendientes. Consultar TASKS.md y TESTING.md.

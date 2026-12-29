@@ -1,6 +1,15 @@
 # Pruebas
 
-Las pruebas unitarias usan Vitest mediante `@angular/build:unit-test`. ESLint verifica TypeScript y templates. No existe todavía suite E2E ni prueba visual automatizada.
+Las pruebas unitarias usan Vitest mediante `@angular/build:unit-test`. ESLint verifica TypeScript y plantillas. Playwright arranca Angular en 127.0.0.1, puerto 4321, con ambas variables de conexión vacías para aislar las pruebas de la nube.
+
+## 2026-12-29 — Conexión a Supabase
+
+- Compilación SSR por solicitud, lint, 4 pruebas unitarias y 4 E2E aprobadas.
+- En Docker, ejecutar `docker exec -i supabase_db_creaciones-maye psql -U postgres -d postgres -X -v ON_ERROR_STOP=1 < tests/sql/cloud-access.sql`. Se verificaron el rol sin privilegios y el de propietario, visibilidad de productos, consentimiento, límite de solicitudes y buckets en una transacción revertida.
+- Una prueba adicional en Docker verificó una invitación de Auth, carga en ambos buckets públicos y acceso denegado al archivo privado sin autorización. Se comprobó una URL firmada y se retiraron el usuario y archivos temporales.
+- En la nube Auth, catálogo y contenido devolvieron 200. Los visitantes recibieron 401 al consultar perfiles y cotizaciones. El servidor en localhost entregó la configuración del proyecto sin incluir el script de desarrollo anterior.
+
+## Historial anterior
 
 Fase 0, Fase 1 y las entregas verificables de Fase 2 se validaron el 2026-12-28. La interfaz multimedia, identidad y páginas públicas pasan build SSR con 14 rutas, lint, unitarias y las 2 E2E existentes. La migración de Storage no fue aplicada/verificada porque el stack local dejó de responder después del reset; no se declara completa.
 

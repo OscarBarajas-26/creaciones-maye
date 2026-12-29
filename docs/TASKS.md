@@ -9,11 +9,7 @@
 - [x] Configurar Angular ESLint compatible con Angular 21.
 - [x] Verificar build SSR, lint y pruebas de Fase 0.
 
-## En progreso
-
 - [x] Revisión del resultado de Fase 0 por el propietario.
-
-## Pendientes
 
 - [x] Implementar Fase 1: landing page artesanal y componentes visuales con datos locales.
 - [x] Preparar migración inicial, configuración Supabase CLI y cliente Supabase.
@@ -34,11 +30,23 @@
 - [x] Consumir páginas y bloques publicados en rutas públicas con fallback local.
 - [x] Cubrir páginas informativas y 404 con pruebas E2E.
 - [x] Añadir títulos, descripciones, Open Graph, canonical relativo y robots para el storefront.
-- [ ] Aplicar y validar políticas de Storage en Supabase local.
+- [x] Aplicar y validar políticas de Storage en Supabase local.
+- [x] Verificar las migraciones en Docker y aplicarlas en la nube sin seed.
+- [x] Comprobar RLS, cuotas por teléfono, privacidad de archivos y lectura pública remota.
+- [x] Conectar Angular y SSR al proyecto indicado mediante configuración local excluida de Git.
+
+## En progreso
+
+- [ ] Activación e inicio de sesión del propietario.
+- [ ] Aislar las demostraciones del catálogo publicado.
+
+## Pendientes
+
 - [ ] Probar login local con usuario administrativo real.
-- [x] Completar edición de productos.
 - [ ] Completar CMS publicado, apariencia validada y biblioteca multimedia real.
-- [ ] Implementar CMS, apariencia y biblioteca multimedia.
+- [ ] Completar el dashboard, la gestión de productos con fotos y la personalización por ítem.
+- [ ] Completar el flujo de cotización personalizada, adjuntos privados, precios, historial y enlaces de WhatsApp.
+- [ ] Validar despliegue y SSR en Cloudflare.
 
 ## Fase 1 — verificación
 

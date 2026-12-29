@@ -171,3 +171,11 @@
 - Errores o bloqueos: canonical absoluto y sitemap requieren el dominio final; no se ejecutó validación visual en tres viewport.
 - Estado final: SEO base implementado y validado.
 - Siguiente tarea recomendada: estabilizar Supabase Storage y completar configuración del dominio/Cloudflare.
+
+## 2026-12-29 — Conexión a Supabase y permisos
+
+- Se vinculó la CLI con autorización del propietario y se verificó que el proyecto estaba vacío. Se inició Auth y Storage en Docker, se probaron cuatro migraciones allí y se aplicaron en la nube sin semillas. Solo se añadió a Auth la URL local de activación tras aislar su diferencia con la configuración remota.
+- Cambiaron la configuración de Angular SSR y Playwright, el servicio Supabase, la migración cloud_access, tests/sql, las pruebas unitarias y la documentación. Se preservó el archivo local previo fuera del paquete de Angular.
+- Las primeras consultas a npm fallaron por DNS del entorno aislado. La CLI instalada funcionó con acceso autorizado. La primera simulación de configuración incluía cambios ajenos a la invitación y se descartó. La consulta inicial del catálogo remoto dio 404 antes de las migraciones y 200 después.
+- Pasaron compilación SSR, lint, 4 unitarias, 4 E2E, validación SQL transaccional y pruebas de Auth y archivos en Docker. Se verificaron permisos públicos en la nube.
+- El siguiente paso es probar la activación, completar la autorización del panel y enviar la invitación solicitada.
